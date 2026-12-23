@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SemestralkaPrvniIterace")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c41c8aca676ebdc9b77d5fbdd9e725ce814aa5f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("SemestralkaPrvniIterace")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SemestralkaPrvniIterace")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -6,6 +6,8 @@ namespace SemestralkaPrvniIterace
         {
             InitializeComponent();
             HideDropDownMargins();
+
+            this.BackColor = Color.White;
         }
 
         private void HideDropDownMargins()
@@ -57,7 +59,7 @@ namespace SemestralkaPrvniIterace
 
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            this.Text = "Add";
         }
 
         private void ukončitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -140,9 +142,35 @@ namespace SemestralkaPrvniIterace
 
         }
 
+        private static readonly string[] IncomeCategories =
+        [
+            "Kapesné", "Brigáda", "Investice", "Dary", "Ostatní příjmy"
+        ];
+
+        private static readonly string[] ExpenseCategories =
+        [
+            "Bydlení", "Potraviny", "Jídlo venku", "Doprava", "Zábava",
+    "Předplatná", "Oblečení", "Zdraví", "Elektronika", "Ostatní výdaje"
+        ];
+
+
         private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            comboBoxCategory.Items.Clear();
 
+            if (comboBoxType.SelectedItem?.ToString() == "Příjem")
+            {
+                comboBoxCategory.Items.AddRange(IncomeCategories);
+            }
+            else
+            {
+                comboBoxCategory.Items.AddRange(ExpenseCategories);
+            }
+
+            if (comboBoxCategory.Items.Count > 0)
+            {
+                comboBoxCategory.SelectedIndex = 0;
+            }
         }
 
         private void chart1_Click(object sender, EventArgs e)
@@ -152,7 +180,8 @@ namespace SemestralkaPrvniIterace
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-
+            using var transactionForm = new AddTransactionForm();
+            transactionForm.ShowDialog(this);
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
@@ -161,6 +190,21 @@ namespace SemestralkaPrvniIterace
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click_1(object sender, EventArgs e)
         {
 
         }
