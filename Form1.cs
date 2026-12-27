@@ -141,30 +141,17 @@ namespace SemestralkaPrvniIterace
         {
 
         }
-
-        private static readonly string[] IncomeCategories =
-        [
-            "Kapesné", "Brigáda", "Investice", "Dary", "Ostatní příjmy"
-        ];
-
-        private static readonly string[] ExpenseCategories =
-        [
-            "Bydlení", "Potraviny", "Jídlo venku", "Doprava", "Zábava",
-    "Předplatná", "Oblečení", "Zdraví", "Elektronika", "Ostatní výdaje"
-        ];
-
-
         private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
         {
             comboBoxCategory.Items.Clear();
 
             if (comboBoxType.SelectedItem?.ToString() == "Příjem")
             {
-                comboBoxCategory.Items.AddRange(IncomeCategories);
+                comboBoxCategory.Items.AddRange(Categories.Income);
             }
             else
             {
-                comboBoxCategory.Items.AddRange(ExpenseCategories);
+                comboBoxCategory.Items.AddRange(Categories.Expense);
             }
 
             if (comboBoxCategory.Items.Count > 0)
