@@ -26,7 +26,16 @@ namespace FinanceTracker
 
         private void ShowTransactions()
         {
-            logTable.DataSource = Database.Filter(Database.AllMonths, Database.AllCategories);
+            // SelectedIndex je -1, když není nic vybráno, takže vyjde 0 = všechny měsíce
+            int month = comboBoxMonth.SelectedIndex + 1;
+
+            string category = Database.AllCategories;
+            if (comboBoxCategory.SelectedIndex >= 0)
+            {
+                category = comboBoxCategory.Text;
+            }
+
+            logTable.DataSource = Database.Filter(month, category);
         }
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
@@ -46,7 +55,7 @@ namespace FinanceTracker
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            ShowTransactions();
         }
 
         private void label5_Click(object sender, EventArgs e)
@@ -121,7 +130,13 @@ namespace FinanceTracker
 
         private void resetovatFiltryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            comboBoxMonth.SelectedIndex = -1;
+            comboBoxType.SelectedIndex = -1;
+            comboBoxCategory.Items.Clear();
+            comboBoxMonth.Text = "---";
+            comboBoxType.Text = "---";
+            comboBoxCategory.Text = "---";
+            ShowTransactions();
         }
 
         private void vymazatVšeToolStripMenuItem_Click(object sender, EventArgs e)
@@ -165,11 +180,6 @@ namespace FinanceTracker
             {
                 comboBoxCategory.Items.AddRange(Categories.Expense);
             }
-
-            if (comboBoxCategory.Items.Count > 0)
-            {
-                comboBoxCategory.SelectedIndex = 0;
-            }
         }
 
         private void chart1_Click(object sender, EventArgs e)
@@ -195,7 +205,18 @@ namespace FinanceTracker
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
+            if (logTable.CurrentRow == null) return;
 
+            Transaction transaction = (Transaction)logTable.CurrentRow.DataBoundItem;
+
+            using (TransactionDialog dialog = new TransactionDialog(transaction))
+            {
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    Database.Save();
+                    ShowTransactions();
+                }
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)

@@ -18,6 +18,8 @@ namespace FinanceTracker
             this.BackColor = Color.White;
 
             _transaction = transaction;
+
+            FillControls();
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -74,9 +76,10 @@ namespace FinanceTracker
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            decimal amount;
             try
             {
-                _transaction.Amount = Convert.ToDecimal(textBoxAmount.Text);
+                amount = Convert.ToDecimal(textBoxAmount.Text);
             }
             catch (FormatException)
             {
@@ -84,12 +87,13 @@ namespace FinanceTracker
                 return;
             }
 
-            if (_transaction.Amount <= 0 || comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
+            if (amount <= 0 || comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
             {
-                MessageBox.Show("Vyberte typ a kategorii a zadejte částku větší než 0.");
+                MessageBox.Show("Vyber typ a kategorii a zadej částku větší než 0.");
                 return;
             }
 
+            _transaction.Amount = amount;
             _transaction.Type = (TransactionType)comboBoxType.SelectedIndex;
             _transaction.Category = comboBoxCategory.Text;
             _transaction.Date = dateTimePicker1.Value.Date;
@@ -100,6 +104,16 @@ namespace FinanceTracker
         private void TransactionDialog_Load(object sender, EventArgs e)
         {
 
+        }
+        private void FillControls()
+        {
+            if (_transaction.Category == "") return; // nová transakce, pole zůstanou prázdná
+
+            comboBoxType.SelectedIndex = (int)_transaction.Type;
+            comboBoxCategory.SelectedItem = _transaction.Category;
+            textBoxAmount.Text = _transaction.Amount.ToString();
+            dateTimePicker1.Value = _transaction.Date;
+            textBox1.Text = _transaction.Note;
         }
     }
 }
