@@ -20,13 +20,13 @@ namespace FinanceTracker
         // Při neplatných údajích vyhodí výjimku s hláškou pro uživatele
         public static void Validate(decimal amount, string category)
         {
-            if (amount <= 0 || amount == null)
+            if (amount <= 0)
             {
-                MessageBox.Show("Částka musí být více než 0!");
+                throw new ArgumentException("Částka musí být větší než 0.");
             }
             if (category == "")
             {
-                MessageBox.Show("Musí být vybraná kategorie!");
+                throw new ArgumentException("Vyber kategorii.");
             }
         }
 

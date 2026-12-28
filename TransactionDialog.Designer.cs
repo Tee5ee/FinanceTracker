@@ -84,7 +84,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(138, 160);
+            btnSave.Location = new Point(50, 160);
             btnSave.Margin = new Padding(3, 2, 3, 2);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(82, 36);
@@ -151,7 +151,7 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(50, 160);
+            btnCancel.Location = new Point(138, 160);
             btnCancel.Margin = new Padding(3, 2, 3, 2);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(82, 36);

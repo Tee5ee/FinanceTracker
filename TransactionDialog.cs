@@ -83,13 +83,23 @@ namespace FinanceTracker
             }
             catch (FormatException)
             {
-                MessageBox.Show("Částka musí být číslo.");
+                MessageBox.Show("Částka musí být číslo.", "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (amount <= 0 || comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
+            if (comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
             {
-                MessageBox.Show("Vyber typ a kategorii a zadej částku větší než 0.");
+                MessageBox.Show("Vyber typ a kategorii.", "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                Database.Validate(amount, comboBoxCategory.Text);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
