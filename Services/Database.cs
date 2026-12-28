@@ -1,0 +1,76 @@
+﻿using System.ComponentModel;
+using System.Text.Json;
+
+namespace FinanceTracker
+{
+    // Evidence transakcí a jejich ukládání do souboru
+    public static class Database
+    {
+        public const int AllMonths = 0;
+        public const string AllCategories = "";
+        private const string FileName = "transactions.json";
+
+        public static BindingList<Transaction> Transactions { get; private set; } = new BindingList<Transaction>();
+
+        static Database()
+        {
+            Load();
+        }
+
+        // Při neplatných údajích vyhodí výjimku s hláškou pro uživatele
+        public static void Validate(decimal amount, string category)
+        {
+            if (amount <= 0 || amount == null)
+            {
+                MessageBox.Show("Částka musí být více než 0!");
+            }
+            if (category == "")
+            {
+                MessageBox.Show("Musí být vybraná kategorie!");
+            }
+        }
+
+        public static void Add(Transaction transaction)
+        {
+            Validate(transaction.Amount, transaction.Category);
+            Transactions.Add(transaction);
+        }
+
+        public static void Remove(Transaction transaction)
+        {
+            Transactions.Remove(transaction);
+        }
+
+        // Vrátí vybrané transakce seřazené od nejnovější
+        public static BindingList<Transaction> Filter(int month, string category)
+        {
+            var result = from t in Transactions
+                         where (month == AllMonths || t.Date.Month == month)
+                            && (category == AllCategories || t.Category == category)
+                         orderby t.Date descending
+                         select t;
+
+            return new BindingList<Transaction>(result.ToList());
+        }
+
+        public static void Save()
+        {
+            using (Stream stream = File.Open(FileName, FileMode.Create))
+            {
+                JsonSerializer.Serialize(stream, Transactions);
+            }
+        }
+
+        private static void Load()
+        {
+            // Při prvním spuštění soubor ještě neexistuje
+            if (!File.Exists(FileName)) return;
+
+            using (Stream stream = File.Open(FileName, FileMode.Open))
+            {
+                Transactions = JsonSerializer.Deserialize<BindingList<Transaction>>(stream)
+                    ?? new BindingList<Transaction>();
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-namespace SemestralkaPrvniIterace
+namespace FinanceTracker
 {
     public partial class Form1 : Form
     {
@@ -8,6 +8,8 @@ namespace SemestralkaPrvniIterace
             HideDropDownMargins();
 
             this.BackColor = Color.White;
+
+            ShowTransactions();
         }
 
         private void HideDropDownMargins()
@@ -20,6 +22,16 @@ namespace SemestralkaPrvniIterace
                     dropDown.ShowCheckMargin = false;
                 }
             }
+        }
+
+        private void ShowTransactions()
+        {
+            logTable.DataSource = Database.Filter(Database.AllMonths, Database.AllCategories);
+        }
+
+        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Database.Save();
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -59,7 +71,7 @@ namespace SemestralkaPrvniIterace
 
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            this.Text = "Add";
+            
         }
 
         private void ukončitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -167,8 +179,18 @@ namespace SemestralkaPrvniIterace
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            using var transactionForm = new AddTransactionForm();
-            transactionForm.ShowDialog(this);
+            Transaction transaction = new Transaction();
+
+            using (TransactionDialog dialog = new TransactionDialog(transaction))
+            {
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    Database.Add(transaction);
+
+                    Database.Save();
+                    ShowTransactions();
+                }
+            }
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
@@ -178,7 +200,11 @@ namespace SemestralkaPrvniIterace
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            if (logTable.CurrentRow == null) return;
 
+            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem);
+            Database.Save();
+            ShowTransactions();
         }
 
         private void Form1_Load(object sender, EventArgs e)

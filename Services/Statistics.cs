@@ -1,22 +1,43 @@
-﻿namespace SemestralkaPrvniIterace
+﻿using System.ComponentModel;
+
+namespace FinanceTracker
 {
+    // Souhrny spočítané ze zadaného seznamu transakcí
     public class Statistics
     {
-        public decimal TotalIncome { get; }
-        public decimal TotalExpense { get; }
-        public decimal Balance => TotalIncome - TotalExpense;
-        public Dictionary<string, decimal> ExpenseByCategory { get; }
+        public decimal TotalIncome { get; private set; }
+        public decimal TotalExpense { get; private set; }
+        public Dictionary<string, decimal> ExpenseByCategory { get; private set; } = new Dictionary<string, decimal>();
 
-        public Statistics(IEnumerable<Transaction> transactions)
+        public Statistics(BindingList<Transaction> transactions)
         {
-            var list = transactions.ToList();
+            foreach (Transaction transaction in transactions)
+            {
+                if (transaction.Type == TransactionType.Income)
+                {
+                    TotalIncome += transaction.Amount;
+                }
+                else
+                {
+                    AddExpense(transaction);
+                }
+            }
+        }
 
-            TotalIncome = list.Where(t => t.Type == TransactionType.Income).Sum(t => t.Amount);
-            TotalExpense = list.Where(t => t.Type == TransactionType.Expense).Sum(t => t.Amount);
-            ExpenseByCategory = list
-                .Where(t => t.Type == TransactionType.Expense)
-                .GroupBy(t => t.Category)
-                .ToDictionary(g => g.Key, g => g.Sum(t => t.Amount));
+        public decimal GetBalance()
+        {
+            return TotalIncome - TotalExpense;
+        }
+
+        private void AddExpense(Transaction transaction)
+        {
+            TotalExpense += transaction.Amount;
+
+            if (!ExpenseByCategory.ContainsKey(transaction.Category))
+            {
+                ExpenseByCategory.Add(transaction.Category, 0);
+            }
+            ExpenseByCategory[transaction.Category] += transaction.Amount;
         }
     }
 }

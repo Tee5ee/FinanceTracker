@@ -1,0 +1,105 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace FinanceTracker
+{
+    public partial class TransactionDialog : Form
+    {
+        private Transaction _transaction;
+        public TransactionDialog(Transaction transaction)
+        {
+            InitializeComponent();
+
+            this.BackColor = Color.White;
+
+            _transaction = transaction;
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+        }
+        private void label4_Click(object sender, EventArgs e)
+        {
+        }
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            comboBoxCategory.Items.Clear();
+
+            if (comboBoxType.SelectedItem?.ToString() == "Příjem")
+            {
+                comboBoxCategory.Items.AddRange(Categories.Income);
+            }
+            else
+            {
+                comboBoxCategory.Items.AddRange(Categories.Expense);
+            }
+
+            if (comboBoxCategory.Items.Count > 0)
+            {
+                comboBoxCategory.SelectedIndex = 0;
+            }
+        }
+        private void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void TransactionDialog_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Database.Save();
+        }
+
+        private void btnCancel_Click_1(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Cancel;
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _transaction.Amount = Convert.ToDecimal(textBoxAmount.Text);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Částka musí být číslo.");
+                return;
+            }
+
+            if (_transaction.Amount <= 0 || comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
+            {
+                MessageBox.Show("Vyberte typ a kategorii a zadejte částku větší než 0.");
+                return;
+            }
+
+            _transaction.Type = (TransactionType)comboBoxType.SelectedIndex;
+            _transaction.Category = comboBoxCategory.Text;
+            _transaction.Date = dateTimePicker1.Value.Date;
+            _transaction.Note = textBox1.Text;
+            DialogResult = DialogResult.OK;
+        }
+
+        private void TransactionDialog_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

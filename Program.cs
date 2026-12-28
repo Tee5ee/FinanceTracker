@@ -1,4 +1,4 @@
-﻿namespace SemestralkaPrvniIterace
+﻿namespace FinanceTracker
 {
     internal static class Program
     {

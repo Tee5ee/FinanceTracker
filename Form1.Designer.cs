@@ -1,4 +1,4 @@
-﻿namespace SemestralkaPrvniIterace
+﻿namespace FinanceTracker
 {
     partial class Form1
     {

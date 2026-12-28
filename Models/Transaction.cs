@@ -1,10 +1,10 @@
-﻿namespace SemestralkaPrvniIterace
+﻿namespace FinanceTracker
 {
     public enum TransactionType { Income, Expense }
 
+    // Jeden příjem nebo výdaj
     public class Transaction
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
         public TransactionType Type { get; set; }
         public decimal Amount { get; set; }
         public DateTime Date { get; set; } = DateTime.Today;
