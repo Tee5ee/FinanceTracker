@@ -35,9 +35,18 @@ namespace FinanceTracker
                 category = comboBoxCategory.Text;
             }
 
-            logTable.DataSource = Database.Filter(month, category);
+            var transactions = Database.Filter(month, category);
+            logTable.DataSource = transactions;
+            ShowSummary(transactions);
         }
+        private void ShowSummary(System.ComponentModel.BindingList<Transaction> transactions)
+        {
+            Statistics statistics = new Statistics(transactions);
 
+            cardIncome.ShowValue("Celkové příjmy", statistics.TotalIncome, Color.Green);
+            cardExpense.ShowValue("Celkové výdaje", statistics.TotalExpense, Color.Red);
+            cardBalance.ShowValue("Zůstatek", statistics.GetBalance(), Color.Black);
+        }
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
             Database.Save();

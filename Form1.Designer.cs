@@ -42,18 +42,6 @@
             logTable = new DataGridView();
             labelTotalReports = new Label();
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            panelRevenue = new Panel();
-            pictureBox3 = new PictureBox();
-            labelTotalRevenue = new Label();
-            label5 = new Label();
-            panelCost = new Panel();
-            pictureBox1 = new PictureBox();
-            labelTotalCost = new Label();
-            label6 = new Label();
-            panelSavings = new Panel();
-            pictureBox2 = new PictureBox();
-            labelTotalSavings = new Label();
-            label7 = new Label();
             comboBoxType = new ComboBox();
             comboBoxMonth = new ComboBox();
             comboBoxCategory = new ComboBox();
@@ -77,14 +65,11 @@
             label1 = new Label();
             labelEventDialog = new Label();
             groupBox1 = new GroupBox();
+            cardIncome = new SummaryCard();
+            cardExpense = new SummaryCard();
+            cardBalance = new SummaryCard();
             ((System.ComponentModel.ISupportInitialize)logTable).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
-            panelRevenue.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            panelCost.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            panelSavings.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             menuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -92,9 +77,10 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(12, 529);
+            btnAdd.Location = new Point(10, 397);
+            btnAdd.Margin = new Padding(3, 2, 3, 2);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(140, 29);
+            btnAdd.Size = new Size(122, 22);
             btnAdd.TabIndex = 0;
             btnAdd.Text = "+ Přidat transakci";
             btnAdd.UseVisualStyleBackColor = true;
@@ -102,9 +88,10 @@
             // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(158, 529);
+            btnEdit.Location = new Point(138, 397);
+            btnEdit.Margin = new Padding(3, 2, 3, 2);
             btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(94, 29);
+            btnEdit.Size = new Size(82, 22);
             btnEdit.TabIndex = 1;
             btnEdit.Text = "Upravit";
             btnEdit.UseVisualStyleBackColor = true;
@@ -112,9 +99,10 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(258, 529);
+            btnDelete.Location = new Point(226, 397);
+            btnDelete.Margin = new Padding(3, 2, 3, 2);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
+            btnDelete.Size = new Size(82, 22);
             btnDelete.TabIndex = 2;
             btnDelete.Text = "Smazat";
             btnDelete.UseVisualStyleBackColor = true;
@@ -123,9 +111,9 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(9, 9);
+            label2.Location = new Point(8, 6);
             label2.Name = "label2";
-            label2.Size = new Size(50, 20);
+            label2.Size = new Size(41, 15);
             label2.TabIndex = 4;
             label2.Text = "Měsíc:";
             label2.TextAlign = ContentAlignment.MiddleCenter;
@@ -134,9 +122,9 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(317, 9);
+            label3.Location = new Point(277, 6);
             label3.Name = "label3";
-            label3.Size = new Size(77, 20);
+            label3.Size = new Size(60, 15);
             label3.TabIndex = 5;
             label3.Text = "Kategorie:";
             label3.TextAlign = ContentAlignment.MiddleCenter;
@@ -144,9 +132,9 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(175, 9);
+            label4.Location = new Point(153, 6);
             label4.Name = "label4";
-            label4.Size = new Size(35, 20);
+            label4.Size = new Size(29, 15);
             label4.TabIndex = 6;
             label4.Text = "Typ:";
             label4.TextAlign = ContentAlignment.MiddleCenter;
@@ -154,9 +142,10 @@
             // 
             // btnFilter
             // 
-            btnFilter.Location = new Point(887, 5);
+            btnFilter.Location = new Point(776, 3);
+            btnFilter.Margin = new Padding(3, 2, 3, 2);
             btnFilter.Name = "btnFilter";
-            btnFilter.Size = new Size(165, 29);
+            btnFilter.Size = new Size(144, 22);
             btnFilter.TabIndex = 7;
             btnFilter.Text = "Filtrovat";
             btnFilter.UseVisualStyleBackColor = true;
@@ -165,20 +154,21 @@
             // logTable
             // 
             logTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            logTable.Location = new Point(12, 216);
+            logTable.Location = new Point(10, 162);
+            logTable.Margin = new Padding(3, 2, 3, 2);
             logTable.Name = "logTable";
             logTable.RowHeadersWidth = 51;
-            logTable.Size = new Size(751, 300);
+            logTable.Size = new Size(657, 225);
             logTable.TabIndex = 8;
             logTable.CellContentClick += logTable_CellContentClick;
             // 
             // labelTotalReports
             // 
             labelTotalReports.AutoSize = true;
-            labelTotalReports.Location = new Point(1020, 538);
-            labelTotalReports.Margin = new Padding(3, 0, 10, 0);
+            labelTotalReports.Location = new Point(892, 404);
+            labelTotalReports.Margin = new Padding(3, 0, 9, 0);
             labelTotalReports.Name = "labelTotalReports";
-            labelTotalReports.Size = new Size(50, 20);
+            labelTotalReports.Size = new Size(38, 15);
             labelTotalReports.TabIndex = 9;
             labelTotalReports.Text = "label5";
             labelTotalReports.TextAlign = ContentAlignment.MiddleRight;
@@ -190,152 +180,26 @@
             chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             chart1.Legends.Add(legend1);
-            chart1.Location = new Point(6, 26);
+            chart1.Location = new Point(5, 20);
+            chart1.Margin = new Padding(3, 2, 3, 2);
             chart1.Name = "chart1";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             chart1.Series.Add(series1);
-            chart1.Size = new Size(289, 267);
+            chart1.Size = new Size(253, 200);
             chart1.TabIndex = 10;
             chart1.Text = "chart1";
             chart1.Click += chart1_Click;
-            // 
-            // panelRevenue
-            // 
-            panelRevenue.BorderStyle = BorderStyle.FixedSingle;
-            panelRevenue.Controls.Add(pictureBox3);
-            panelRevenue.Controls.Add(labelTotalRevenue);
-            panelRevenue.Controls.Add(label5);
-            panelRevenue.Location = new Point(12, 42);
-            panelRevenue.Name = "panelRevenue";
-            panelRevenue.Size = new Size(350, 125);
-            panelRevenue.TabIndex = 12;
-            panelRevenue.Paint += panelRevenue_Paint_1;
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(5, 5);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(30, 30);
-            pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox3.TabIndex = 6;
-            pictureBox3.TabStop = false;
-            // 
-            // labelTotalRevenue
-            // 
-            labelTotalRevenue.AutoSize = true;
-            labelTotalRevenue.Font = new Font("Segoe UI Semibold", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            labelTotalRevenue.Location = new Point(3, 46);
-            labelTotalRevenue.Name = "labelTotalRevenue";
-            labelTotalRevenue.Size = new Size(155, 62);
-            labelTotalRevenue.TabIndex = 3;
-            labelTotalRevenue.Text = "label9";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            label5.Location = new Point(39, 2);
-            label5.Name = "label5";
-            label5.Size = new Size(185, 35);
-            label5.TabIndex = 1;
-            label5.Text = "Celkové příjmy";
-            label5.Click += label5_Click_1;
-            // 
-            // panelCost
-            // 
-            panelCost.BorderStyle = BorderStyle.FixedSingle;
-            panelCost.Controls.Add(pictureBox1);
-            panelCost.Controls.Add(labelTotalCost);
-            panelCost.Controls.Add(label6);
-            panelCost.Location = new Point(368, 42);
-            panelCost.Name = "panelCost";
-            panelCost.Size = new Size(350, 125);
-            panelCost.TabIndex = 13;
-            panelCost.Paint += panelCost_Paint;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(5, 5);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(30, 30);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 5;
-            pictureBox1.TabStop = false;
-            // 
-            // labelTotalCost
-            // 
-            labelTotalCost.AutoSize = true;
-            labelTotalCost.Font = new Font("Segoe UI Semibold", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            labelTotalCost.Location = new Point(3, 46);
-            labelTotalCost.Name = "labelTotalCost";
-            labelTotalCost.Size = new Size(155, 62);
-            labelTotalCost.TabIndex = 4;
-            labelTotalCost.Text = "label9";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            label6.Location = new Point(39, 2);
-            label6.Name = "label6";
-            label6.Size = new Size(186, 35);
-            label6.TabIndex = 2;
-            label6.Text = "Celkové výdaje";
-            label6.Click += label6_Click;
-            // 
-            // panelSavings
-            // 
-            panelSavings.BorderStyle = BorderStyle.FixedSingle;
-            panelSavings.Controls.Add(pictureBox2);
-            panelSavings.Controls.Add(labelTotalSavings);
-            panelSavings.Controls.Add(label7);
-            panelSavings.Location = new Point(724, 42);
-            panelSavings.Name = "panelSavings";
-            panelSavings.Size = new Size(346, 125);
-            panelSavings.TabIndex = 14;
-            panelSavings.Paint += panelSavings_Paint;
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(5, 5);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(30, 30);
-            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox2.TabIndex = 6;
-            pictureBox2.TabStop = false;
-            // 
-            // labelTotalSavings
-            // 
-            labelTotalSavings.AutoSize = true;
-            labelTotalSavings.Font = new Font("Segoe UI Semibold", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            labelTotalSavings.Location = new Point(3, 46);
-            labelTotalSavings.Name = "labelTotalSavings";
-            labelTotalSavings.Size = new Size(155, 62);
-            labelTotalSavings.TabIndex = 5;
-            labelTotalSavings.Text = "label9";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            label7.Location = new Point(39, 2);
-            label7.Name = "label7";
-            label7.Size = new Size(113, 35);
-            label7.TabIndex = 3;
-            label7.Text = "Zůstatek";
             // 
             // comboBoxType
             // 
             comboBoxType.FormattingEnabled = true;
             comboBoxType.Items.AddRange(new object[] { "Příjem", "Výdaj" });
-            comboBoxType.Location = new Point(216, 6);
+            comboBoxType.Location = new Point(189, 3);
+            comboBoxType.Margin = new Padding(3, 2, 3, 2);
             comboBoxType.Name = "comboBoxType";
-            comboBoxType.Size = new Size(90, 28);
+            comboBoxType.Size = new Size(79, 23);
             comboBoxType.TabIndex = 16;
             comboBoxType.Text = "---";
             comboBoxType.SelectedIndexChanged += comboBoxType_SelectedIndexChanged;
@@ -344,9 +208,10 @@
             // 
             comboBoxMonth.FormattingEnabled = true;
             comboBoxMonth.Items.AddRange(new object[] { "Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec" });
-            comboBoxMonth.Location = new Point(65, 6);
+            comboBoxMonth.Location = new Point(57, 3);
+            comboBoxMonth.Margin = new Padding(3, 2, 3, 2);
             comboBoxMonth.Name = "comboBoxMonth";
-            comboBoxMonth.Size = new Size(100, 28);
+            comboBoxMonth.Size = new Size(88, 23);
             comboBoxMonth.TabIndex = 17;
             comboBoxMonth.Tag = "";
             comboBoxMonth.Text = "---";
@@ -355,9 +220,10 @@
             // comboBoxCategory
             // 
             comboBoxCategory.FormattingEnabled = true;
-            comboBoxCategory.Location = new Point(400, 6);
+            comboBoxCategory.Location = new Point(350, 3);
+            comboBoxCategory.Margin = new Padding(3, 2, 3, 2);
             comboBoxCategory.Name = "comboBoxCategory";
-            comboBoxCategory.Size = new Size(141, 28);
+            comboBoxCategory.Size = new Size(124, 23);
             comboBoxCategory.TabIndex = 18;
             comboBoxCategory.Text = "---";
             comboBoxCategory.SelectedIndexChanged += comboBoxCatebory_SelectedIndexChanged;
@@ -366,7 +232,7 @@
             // 
             souborToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { nováTransakceToolStripMenuItem, uložitToolStripMenuItem, exportovatDoCSVToolStripMenuItem, ukončitToolStripMenuItem });
             souborToolStripMenuItem.Name = "souborToolStripMenuItem";
-            souborToolStripMenuItem.Size = new Size(71, 24);
+            souborToolStripMenuItem.Size = new Size(57, 20);
             souborToolStripMenuItem.Text = "Soubor";
             souborToolStripMenuItem.Click += souborToolStripMenuItem_Click;
             // 
@@ -374,7 +240,7 @@
             // 
             nováTransakceToolStripMenuItem.Name = "nováTransakceToolStripMenuItem";
             nováTransakceToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.N;
-            nováTransakceToolStripMenuItem.Size = new Size(266, 26);
+            nováTransakceToolStripMenuItem.Size = new Size(211, 22);
             nováTransakceToolStripMenuItem.Text = "Nová transakce";
             nováTransakceToolStripMenuItem.Click += nováTransakceToolStripMenuItem_Click;
             // 
@@ -382,7 +248,7 @@
             // 
             uložitToolStripMenuItem.Name = "uložitToolStripMenuItem";
             uložitToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
-            uložitToolStripMenuItem.Size = new Size(266, 26);
+            uložitToolStripMenuItem.Size = new Size(211, 22);
             uložitToolStripMenuItem.Text = "Uložit";
             uložitToolStripMenuItem.Click += uložitToolStripMenuItem_Click;
             // 
@@ -390,7 +256,7 @@
             // 
             exportovatDoCSVToolStripMenuItem.Name = "exportovatDoCSVToolStripMenuItem";
             exportovatDoCSVToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.E;
-            exportovatDoCSVToolStripMenuItem.Size = new Size(266, 26);
+            exportovatDoCSVToolStripMenuItem.Size = new Size(211, 22);
             exportovatDoCSVToolStripMenuItem.Text = "Exportovat do CSV";
             exportovatDoCSVToolStripMenuItem.Click += exportovatDoCSVToolStripMenuItem_Click;
             // 
@@ -398,7 +264,7 @@
             // 
             ukončitToolStripMenuItem.Name = "ukončitToolStripMenuItem";
             ukončitToolStripMenuItem.ShortcutKeys = Keys.Alt | Keys.F4;
-            ukončitToolStripMenuItem.Size = new Size(266, 26);
+            ukončitToolStripMenuItem.Size = new Size(211, 22);
             ukončitToolStripMenuItem.Text = "Ukončit";
             ukončitToolStripMenuItem.Click += ukončitToolStripMenuItem_Click;
             // 
@@ -406,7 +272,7 @@
             // 
             nástrojeToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { správaKategoriíToolStripMenuItem, obnovitDataToolStripMenuItem, resetovatFiltryToolStripMenuItem, vymazatVšeToolStripMenuItem });
             nástrojeToolStripMenuItem.Name = "nástrojeToolStripMenuItem";
-            nástrojeToolStripMenuItem.Size = new Size(79, 24);
+            nástrojeToolStripMenuItem.Size = new Size(63, 20);
             nástrojeToolStripMenuItem.Text = "Nástroje";
             nástrojeToolStripMenuItem.Click += nástrojeToolStripMenuItem_Click;
             // 
@@ -414,7 +280,7 @@
             // 
             správaKategoriíToolStripMenuItem.Name = "správaKategoriíToolStripMenuItem";
             správaKategoriíToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.K;
-            správaKategoriíToolStripMenuItem.Size = new Size(279, 26);
+            správaKategoriíToolStripMenuItem.Size = new Size(222, 22);
             správaKategoriíToolStripMenuItem.Text = "Správa kategorií";
             správaKategoriíToolStripMenuItem.Click += správaKategoriíToolStripMenuItem_Click;
             // 
@@ -422,7 +288,7 @@
             // 
             obnovitDataToolStripMenuItem.Name = "obnovitDataToolStripMenuItem";
             obnovitDataToolStripMenuItem.ShortcutKeys = Keys.F5;
-            obnovitDataToolStripMenuItem.Size = new Size(279, 26);
+            obnovitDataToolStripMenuItem.Size = new Size(222, 22);
             obnovitDataToolStripMenuItem.Text = "Obnovit data";
             obnovitDataToolStripMenuItem.Click += obnovitDataToolStripMenuItem_Click;
             // 
@@ -430,7 +296,7 @@
             // 
             resetovatFiltryToolStripMenuItem.Name = "resetovatFiltryToolStripMenuItem";
             resetovatFiltryToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.R;
-            resetovatFiltryToolStripMenuItem.Size = new Size(279, 26);
+            resetovatFiltryToolStripMenuItem.Size = new Size(222, 22);
             resetovatFiltryToolStripMenuItem.Text = "Resetovat filtry";
             resetovatFiltryToolStripMenuItem.Click += resetovatFiltryToolStripMenuItem_Click;
             // 
@@ -438,7 +304,7 @@
             // 
             vymazatVšeToolStripMenuItem.Name = "vymazatVšeToolStripMenuItem";
             vymazatVšeToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.Delete;
-            vymazatVšeToolStripMenuItem.Size = new Size(279, 26);
+            vymazatVšeToolStripMenuItem.Size = new Size(222, 22);
             vymazatVšeToolStripMenuItem.Text = "Vymazat vše";
             vymazatVšeToolStripMenuItem.Click += vymazatVšeToolStripMenuItem_Click;
             // 
@@ -446,7 +312,7 @@
             // 
             nápovědaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { oAplikaciToolStripMenuItem });
             nápovědaToolStripMenuItem.Name = "nápovědaToolStripMenuItem";
-            nápovědaToolStripMenuItem.Size = new Size(92, 24);
+            nápovědaToolStripMenuItem.Size = new Size(73, 20);
             nápovědaToolStripMenuItem.Text = "Nápověda";
             nápovědaToolStripMenuItem.Click += nápovědaToolStripMenuItem_Click;
             // 
@@ -454,7 +320,7 @@
             // 
             oAplikaciToolStripMenuItem.Name = "oAplikaciToolStripMenuItem";
             oAplikaciToolStripMenuItem.ShortcutKeys = Keys.F1;
-            oAplikaciToolStripMenuItem.Size = new Size(182, 26);
+            oAplikaciToolStripMenuItem.Size = new Size(145, 22);
             oAplikaciToolStripMenuItem.Text = "O aplikaci";
             oAplikaciToolStripMenuItem.Click += oAplikaciToolStripMenuItem_Click;
             // 
@@ -465,7 +331,8 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { souborToolStripMenuItem, nástrojeToolStripMenuItem, nápovědaToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1082, 28);
+            menuStrip1.Padding = new Padding(5, 2, 0, 2);
+            menuStrip1.Size = new Size(947, 24);
             menuStrip1.TabIndex = 11;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -484,41 +351,44 @@
             panel1.Controls.Add(comboBoxMonth);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(btnFilter);
-            panel1.Location = new Point(12, 171);
+            panel1.Location = new Point(10, 128);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1058, 40);
+            panel1.Size = new Size(926, 30);
             panel1.TabIndex = 19;
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(744, 9);
+            label8.Location = new Point(651, 6);
             label8.Name = "label8";
-            label8.Size = new Size(27, 20);
+            label8.Size = new Size(21, 15);
             label8.TabIndex = 22;
             label8.Text = "do";
             label8.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // textBoxCostTo
             // 
-            textBoxCostTo.Location = new Point(777, 6);
+            textBoxCostTo.Location = new Point(680, 3);
+            textBoxCostTo.Margin = new Padding(3, 2, 3, 2);
             textBoxCostTo.Name = "textBoxCostTo";
-            textBoxCostTo.Size = new Size(100, 27);
+            textBoxCostTo.Size = new Size(88, 23);
             textBoxCostTo.TabIndex = 21;
             // 
             // textBoxCostFrom
             // 
-            textBoxCostFrom.Location = new Point(638, 6);
+            textBoxCostFrom.Location = new Point(558, 3);
+            textBoxCostFrom.Margin = new Padding(3, 2, 3, 2);
             textBoxCostFrom.Name = "textBoxCostFrom";
-            textBoxCostFrom.Size = new Size(100, 27);
+            textBoxCostFrom.Size = new Size(88, 23);
             textBoxCostFrom.TabIndex = 20;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(555, 9);
+            label1.Location = new Point(486, 6);
             label1.Name = "label1";
-            label1.Size = new Size(77, 20);
+            label1.Size = new Size(62, 15);
             label1.TabIndex = 19;
             label1.Text = "Částka: od";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -527,9 +397,9 @@
             // 
             labelEventDialog.AutoSize = true;
             labelEventDialog.Font = new Font("Segoe UI", 20F);
-            labelEventDialog.Location = new Point(368, 520);
+            labelEventDialog.Location = new Point(322, 390);
             labelEventDialog.Name = "labelEventDialog";
-            labelEventDialog.Size = new Size(109, 46);
+            labelEventDialog.Size = new Size(90, 37);
             labelEventDialog.TabIndex = 20;
             labelEventDialog.Text = "label1";
             labelEventDialog.Visible = false;
@@ -537,24 +407,50 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(chart1);
-            groupBox1.Location = new Point(769, 217);
+            groupBox1.Location = new Point(673, 163);
+            groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(301, 299);
+            groupBox1.Padding = new Padding(3, 2, 3, 2);
+            groupBox1.Size = new Size(263, 224);
             groupBox1.TabIndex = 21;
             groupBox1.TabStop = false;
             groupBox1.Text = "Rozložení výdajů";
             // 
+            // cardIncome
+            // 
+            cardIncome.BorderStyle = BorderStyle.FixedSingle;
+            cardIncome.Location = new Point(10, 32);
+            cardIncome.Name = "cardIncome";
+            cardIncome.Size = new Size(303, 94);
+            cardIncome.TabIndex = 22;
+            // 
+            // cardExpense
+            // 
+            cardExpense.BorderStyle = BorderStyle.FixedSingle;
+            cardExpense.Location = new Point(322, 32);
+            cardExpense.Name = "cardExpense";
+            cardExpense.Size = new Size(303, 94);
+            cardExpense.TabIndex = 23;
+            // 
+            // cardBalance
+            // 
+            cardBalance.BorderStyle = BorderStyle.FixedSingle;
+            cardBalance.Location = new Point(633, 32);
+            cardBalance.Name = "cardBalance";
+            cardBalance.Size = new Size(303, 94);
+            cardBalance.TabIndex = 24;
+            // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1082, 571);
+            ClientSize = new Size(947, 428);
+            Controls.Add(cardBalance);
+            Controls.Add(cardExpense);
+            Controls.Add(cardIncome);
             Controls.Add(groupBox1);
             Controls.Add(labelEventDialog);
             Controls.Add(panel1);
-            Controls.Add(panelSavings);
-            Controls.Add(panelCost);
-            Controls.Add(panelRevenue);
             Controls.Add(labelTotalReports);
             Controls.Add(logTable);
             Controls.Add(btnDelete);
@@ -564,21 +460,13 @@
             FormBorderStyle = FormBorderStyle.FixedDialog;
             Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(3, 2, 3, 2);
             MaximizeBox = false;
             Name = "Form1";
             Text = "Správa osobních finací";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)logTable).EndInit();
             ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
-            panelRevenue.ResumeLayout(false);
-            panelRevenue.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            panelCost.ResumeLayout(false);
-            panelCost.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            panelSavings.ResumeLayout(false);
-            panelSavings.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             panel1.ResumeLayout(false);
@@ -600,9 +488,6 @@
         private DataGridView logTable;
         private Label labelTotalReports;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
-        private Panel panelRevenue;
-        private Panel panelCost;
-        private Panel panelSavings;
         private ComboBox comboBoxType;
         private ComboBox comboBoxMonth;
         private ComboBox comboBoxCategory;
@@ -619,9 +504,6 @@
         private ToolStripMenuItem nápovědaToolStripMenuItem;
         private ToolStripMenuItem oAplikaciToolStripMenuItem;
         private MenuStrip menuStrip1;
-        private Label label5;
-        private Label label6;
-        private Label label7;
         private Panel panel1;
         private Label labelEventDialog;
         private GroupBox groupBox1;
@@ -629,11 +511,8 @@
         private Label label8;
         private TextBox textBoxCostTo;
         private TextBox textBoxCostFrom;
-        private Label labelTotalRevenue;
-        private Label labelTotalCost;
-        private Label labelTotalSavings;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox3;
-        private PictureBox pictureBox2;
+        private SummaryCard cardIncome;
+        private SummaryCard cardExpense;
+        private SummaryCard cardBalance;
     }
 }
