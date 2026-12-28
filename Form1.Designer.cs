@@ -419,6 +419,7 @@
             // cardIncome
             // 
             cardIncome.BorderStyle = BorderStyle.FixedSingle;
+            cardIncome.CardIcon = (Image)resources.GetObject("cardIncome.CardIcon");
             cardIncome.Location = new Point(10, 32);
             cardIncome.Name = "cardIncome";
             cardIncome.Size = new Size(303, 94);
@@ -427,6 +428,7 @@
             // cardExpense
             // 
             cardExpense.BorderStyle = BorderStyle.FixedSingle;
+            cardExpense.CardIcon = (Image)resources.GetObject("cardExpense.CardIcon");
             cardExpense.Location = new Point(322, 32);
             cardExpense.Name = "cardExpense";
             cardExpense.Size = new Size(303, 94);
@@ -435,6 +437,7 @@
             // cardBalance
             // 
             cardBalance.BorderStyle = BorderStyle.FixedSingle;
+            cardBalance.CardIcon = (Image)resources.GetObject("cardBalance.CardIcon");
             cardBalance.Location = new Point(633, 32);
             cardBalance.Name = "cardBalance";
             cardBalance.Size = new Size(303, 94);

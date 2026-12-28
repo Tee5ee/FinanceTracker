@@ -23,6 +23,17 @@ namespace FinanceTracker
                 }
             }
         }
+        private void ShowChart(Statistics statistics)
+        {
+            var series = chart1.Series[0];
+            series.Points.Clear();
+            series.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
+
+            foreach (var expense in statistics.ExpenseByCategory)
+            {
+                series.Points.AddXY(expense.Key, expense.Value);
+            }
+        }
 
         private void ShowTransactions()
         {
@@ -46,6 +57,8 @@ namespace FinanceTracker
             cardIncome.ShowValue("Celkové příjmy", statistics.TotalIncome, Color.Green);
             cardExpense.ShowValue("Celkové výdaje", statistics.TotalExpense, Color.Red);
             cardBalance.ShowValue("Zůstatek", statistics.GetBalance(), Color.Black);
+
+            ShowChart(statistics);
         }
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
