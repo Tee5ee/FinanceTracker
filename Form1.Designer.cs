@@ -117,7 +117,6 @@
             label2.TabIndex = 4;
             label2.Text = "Měsíc:";
             label2.TextAlign = ContentAlignment.MiddleCenter;
-            label2.Click += label2_Click;
             // 
             // label3
             // 
@@ -138,7 +137,6 @@
             label4.TabIndex = 6;
             label4.Text = "Typ:";
             label4.TextAlign = ContentAlignment.MiddleCenter;
-            label4.Click += label4_Click;
             // 
             // btnFilter
             // 
@@ -149,7 +147,7 @@
             btnFilter.TabIndex = 7;
             btnFilter.Text = "Filtrovat";
             btnFilter.UseVisualStyleBackColor = true;
-            btnFilter.Click += button1_Click;
+            btnFilter.Click += btnFilter_Click;
             // 
             // logTable
             // 
@@ -160,7 +158,6 @@
             logTable.RowHeadersWidth = 51;
             logTable.Size = new Size(657, 225);
             logTable.TabIndex = 8;
-            logTable.CellContentClick += logTable_CellContentClick;
             // 
             // labelTotalReports
             // 
@@ -172,7 +169,6 @@
             labelTotalReports.TabIndex = 9;
             labelTotalReports.Text = "label5";
             labelTotalReports.TextAlign = ContentAlignment.MiddleRight;
-            labelTotalReports.Click += label5_Click;
             // 
             // chart1
             // 
@@ -190,7 +186,6 @@
             chart1.Size = new Size(253, 200);
             chart1.TabIndex = 10;
             chart1.Text = "chart1";
-            chart1.Click += chart1_Click;
             // 
             // comboBoxType
             // 
@@ -215,7 +210,6 @@
             comboBoxMonth.TabIndex = 17;
             comboBoxMonth.Tag = "";
             comboBoxMonth.Text = "---";
-            comboBoxMonth.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // comboBoxCategory
             // 
@@ -226,7 +220,6 @@
             comboBoxCategory.Size = new Size(124, 23);
             comboBoxCategory.TabIndex = 18;
             comboBoxCategory.Text = "---";
-            comboBoxCategory.SelectedIndexChanged += comboBoxCatebory_SelectedIndexChanged;
             // 
             // souborToolStripMenuItem
             // 
@@ -234,7 +227,6 @@
             souborToolStripMenuItem.Name = "souborToolStripMenuItem";
             souborToolStripMenuItem.Size = new Size(57, 20);
             souborToolStripMenuItem.Text = "Soubor";
-            souborToolStripMenuItem.Click += souborToolStripMenuItem_Click;
             // 
             // nováTransakceToolStripMenuItem
             // 
@@ -242,7 +234,6 @@
             nováTransakceToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.N;
             nováTransakceToolStripMenuItem.Size = new Size(211, 22);
             nováTransakceToolStripMenuItem.Text = "Nová transakce";
-            nováTransakceToolStripMenuItem.Click += nováTransakceToolStripMenuItem_Click;
             // 
             // uložitToolStripMenuItem
             // 
@@ -250,7 +241,6 @@
             uložitToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
             uložitToolStripMenuItem.Size = new Size(211, 22);
             uložitToolStripMenuItem.Text = "Uložit";
-            uložitToolStripMenuItem.Click += uložitToolStripMenuItem_Click;
             // 
             // exportovatDoCSVToolStripMenuItem
             // 
@@ -258,7 +248,6 @@
             exportovatDoCSVToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.E;
             exportovatDoCSVToolStripMenuItem.Size = new Size(211, 22);
             exportovatDoCSVToolStripMenuItem.Text = "Exportovat do CSV";
-            exportovatDoCSVToolStripMenuItem.Click += exportovatDoCSVToolStripMenuItem_Click;
             // 
             // ukončitToolStripMenuItem
             // 
@@ -274,7 +263,6 @@
             nástrojeToolStripMenuItem.Name = "nástrojeToolStripMenuItem";
             nástrojeToolStripMenuItem.Size = new Size(63, 20);
             nástrojeToolStripMenuItem.Text = "Nástroje";
-            nástrojeToolStripMenuItem.Click += nástrojeToolStripMenuItem_Click;
             // 
             // správaKategoriíToolStripMenuItem
             // 
@@ -282,7 +270,6 @@
             správaKategoriíToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.K;
             správaKategoriíToolStripMenuItem.Size = new Size(222, 22);
             správaKategoriíToolStripMenuItem.Text = "Správa kategorií";
-            správaKategoriíToolStripMenuItem.Click += správaKategoriíToolStripMenuItem_Click;
             // 
             // obnovitDataToolStripMenuItem
             // 
@@ -290,7 +277,6 @@
             obnovitDataToolStripMenuItem.ShortcutKeys = Keys.F5;
             obnovitDataToolStripMenuItem.Size = new Size(222, 22);
             obnovitDataToolStripMenuItem.Text = "Obnovit data";
-            obnovitDataToolStripMenuItem.Click += obnovitDataToolStripMenuItem_Click;
             // 
             // resetovatFiltryToolStripMenuItem
             // 
@@ -306,7 +292,6 @@
             vymazatVšeToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.Delete;
             vymazatVšeToolStripMenuItem.Size = new Size(222, 22);
             vymazatVšeToolStripMenuItem.Text = "Vymazat vše";
-            vymazatVšeToolStripMenuItem.Click += vymazatVšeToolStripMenuItem_Click;
             // 
             // nápovědaToolStripMenuItem
             // 
@@ -314,7 +299,6 @@
             nápovědaToolStripMenuItem.Name = "nápovědaToolStripMenuItem";
             nápovědaToolStripMenuItem.Size = new Size(73, 20);
             nápovědaToolStripMenuItem.Text = "Nápověda";
-            nápovědaToolStripMenuItem.Click += nápovědaToolStripMenuItem_Click;
             // 
             // oAplikaciToolStripMenuItem
             // 
@@ -322,7 +306,6 @@
             oAplikaciToolStripMenuItem.ShortcutKeys = Keys.F1;
             oAplikaciToolStripMenuItem.Size = new Size(145, 22);
             oAplikaciToolStripMenuItem.Text = "O aplikaci";
-            oAplikaciToolStripMenuItem.Click += oAplikaciToolStripMenuItem_Click;
             // 
             // menuStrip1
             // 

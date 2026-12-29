@@ -42,7 +42,7 @@ namespace FinanceTracker
         private void label4_Click(object sender, EventArgs e)
         {
         }
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
         {
             comboBoxCategory.Items.Clear();
 
@@ -69,7 +69,7 @@ namespace FinanceTracker
             Database.Save();
         }
 
-        private void btnCancel_Click_1(object sender, EventArgs e)
+        private void btnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
         }
@@ -106,8 +106,8 @@ namespace FinanceTracker
             _transaction.Amount = amount;
             _transaction.Type = (TransactionType)comboBoxType.SelectedIndex;
             _transaction.Category = comboBoxCategory.Text;
-            _transaction.Date = dateTimePicker1.Value.Date;
-            _transaction.Note = textBox1.Text;
+            _transaction.Date = dateTimePicker.Value.Date;
+            _transaction.Note = textBoxNote.Text;
             DialogResult = DialogResult.OK;
         }
 
@@ -122,8 +122,8 @@ namespace FinanceTracker
             comboBoxType.SelectedIndex = (int)_transaction.Type;
             comboBoxCategory.SelectedItem = _transaction.Category;
             textBoxAmount.Text = _transaction.Amount.ToString();
-            dateTimePicker1.Value = _transaction.Date;
-            textBox1.Text = _transaction.Note;
+            dateTimePicker.Value = _transaction.Date;
+            textBoxNote.Text = _transaction.Note;
         }
     }
 }

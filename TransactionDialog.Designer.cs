@@ -37,9 +37,9 @@
             comboBoxType = new ComboBox();
             comboBoxCategory = new ComboBox();
             textBoxAmount = new TextBox();
-            dateTimePicker1 = new DateTimePicker();
+            this.dateTimePicker = new DateTimePicker();
             labelNote = new Label();
-            textBox1 = new TextBox();
+            textBoxNote = new TextBox();
             btnCancel = new Button();
             SuspendLayout();
             // 
@@ -51,7 +51,6 @@
             labelAmount.Size = new Size(45, 15);
             labelAmount.TabIndex = 0;
             labelAmount.Text = "Částka:";
-            labelAmount.Click += label1_Click_1;
             // 
             // label2
             // 
@@ -70,7 +69,6 @@
             label3.Size = new Size(60, 15);
             label3.TabIndex = 2;
             label3.Text = "Kategorie:";
-            label3.Click += label3_Click;
             // 
             // label4
             // 
@@ -80,7 +78,6 @@
             label4.Size = new Size(46, 15);
             label4.TabIndex = 3;
             label4.Text = "Datum:";
-            label4.Click += label4_Click;
             // 
             // btnSave
             // 
@@ -104,7 +101,7 @@
             comboBoxType.Size = new Size(133, 23);
             comboBoxType.TabIndex = 5;
             comboBoxType.Text = "---";
-            comboBoxType.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            comboBoxType.SelectedIndexChanged += comboBoxType_SelectedIndexChanged;
             // 
             // comboBoxCategory
             // 
@@ -115,7 +112,6 @@
             comboBoxCategory.Size = new Size(133, 23);
             comboBoxCategory.TabIndex = 6;
             comboBoxCategory.Text = "---";
-            comboBoxCategory.SelectedIndexChanged += comboBoxCategory_SelectedIndexChanged;
             // 
             // textBoxAmount
             // 
@@ -125,13 +121,13 @@
             textBoxAmount.Size = new Size(133, 23);
             textBoxAmount.TabIndex = 7;
             // 
-            // dateTimePicker1
+            // dateTimePicker
             // 
-            dateTimePicker1.Format = DateTimePickerFormat.Short;
-            dateTimePicker1.Location = new Point(87, 93);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(133, 23);
-            dateTimePicker1.TabIndex = 8;
+            this.dateTimePicker.Format = DateTimePickerFormat.Short;
+            this.dateTimePicker.Location = new Point(87, 93);
+            this.dateTimePicker.Name = "dateTimePicker";
+            this.dateTimePicker.Size = new Size(133, 23);
+            this.dateTimePicker.TabIndex = 8;
             // 
             // labelNote
             // 
@@ -142,12 +138,12 @@
             labelNote.TabIndex = 9;
             labelNote.Text = "Poznámka:";
             // 
-            // textBox1
+            // textBoxNote
             // 
-            textBox1.Location = new Point(87, 122);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(133, 23);
-            textBox1.TabIndex = 10;
+            textBoxNote.Location = new Point(87, 122);
+            textBoxNote.Name = "textBoxNote";
+            textBoxNote.Size = new Size(133, 23);
+            textBoxNote.TabIndex = 10;
             // 
             // btnCancel
             // 
@@ -158,7 +154,7 @@
             btnCancel.TabIndex = 11;
             btnCancel.Text = "Storno";
             btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click_1;
+            btnCancel.Click += btnCancel_Click;
             // 
             // TransactionDialog
             // 
@@ -166,9 +162,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(234, 207);
             Controls.Add(btnCancel);
-            Controls.Add(textBox1);
+            Controls.Add(textBoxNote);
             Controls.Add(labelNote);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(this.dateTimePicker);
             Controls.Add(textBoxAmount);
             Controls.Add(comboBoxCategory);
             Controls.Add(comboBoxType);
@@ -202,9 +198,9 @@
         private ComboBox comboBoxType;
         private ComboBox comboBoxCategory;
         private TextBox textBoxAmount;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dateTimePicker;
         private Label labelNote;
-        private TextBox textBox1;
+        private TextBox textBoxNote;
         private Button btnCancel;
         private Button btnSave;
     }

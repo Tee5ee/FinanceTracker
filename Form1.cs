@@ -75,7 +75,7 @@ namespace FinanceTracker
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnFilter_Click(object sender, EventArgs e)
         {
             ShowTransactions();
         }
@@ -186,7 +186,7 @@ namespace FinanceTracker
 
         }
 
-        private void comboBoxCatebory_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
