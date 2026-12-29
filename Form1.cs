@@ -35,6 +35,12 @@ namespace FinanceTracker
             }
         }
 
+        // prázdné pole znamená, že se tato hranice nepoužije
+        private decimal ReadAmount(string text, decimal emptyValue)
+        {
+            if (text == "") return emptyValue;
+            return Convert.ToDecimal(text);
+        }
         private void ShowTransactions()
         {
             // SelectedIndex je -1, když není nic vybráno, takže vyjde 0 = všechny měsíce
@@ -46,9 +52,29 @@ namespace FinanceTracker
                 category = comboBoxCategory.Text;
             }
 
-            var transactions = Database.Filter(month, category);
-            logTable.DataSource = transactions;
-            ShowSummary(transactions);
+            decimal amountFrom;
+            decimal amountTo;
+            try
+            {
+                amountFrom = ReadAmount(textBoxCostFrom.Text, 0);
+                amountTo = ReadAmount(textBoxCostTo.Text, decimal.MaxValue);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Částka ve filtru musí být číslo.", "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // SelectedIndex -1 u typu znamená všechny typy
+            int type = comboBoxType.SelectedIndex;
+
+            var tableRows = Database.Filter(month, type, category, amountFrom, amountTo);
+            logTable.DataSource = tableRows;
+
+            // souhrny a graf částku od–do neberou v úvahu
+            ShowSummary(Database.Filter(month, type, category, 0, decimal.MaxValue));
+
+            labelTotalReports.Text = "Celkem záznamů: " + tableRows.Count + " | Uloženo do: " + Database.FileName;
         }
         private void ShowSummary(System.ComponentModel.BindingList<Transaction> transactions)
         {
@@ -158,6 +184,8 @@ namespace FinanceTracker
             comboBoxMonth.Text = "---";
             comboBoxType.Text = "---";
             comboBoxCategory.Text = "---";
+            textBoxCostFrom.Clear();
+            textBoxCostTo.Clear();
             ShowTransactions();
         }
 

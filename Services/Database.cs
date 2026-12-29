@@ -8,7 +8,8 @@ namespace FinanceTracker
     {
         public const int AllMonths = 0;
         public const string AllCategories = "";
-        private const string FileName = "transactions.json";
+        public const int AllTypes = -1;
+        public const string FileName = "transactions.json";
 
         public static BindingList<Transaction> Transactions { get; private set; } = new BindingList<Transaction>();
 
@@ -42,11 +43,13 @@ namespace FinanceTracker
         }
 
         // Vrátí vybrané transakce seřazené od nejnovější
-        public static BindingList<Transaction> Filter(int month, string category)
+        public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo)
         {
             var result = from t in Transactions
                          where (month == AllMonths || t.Date.Month == month)
+                            && (type == AllTypes || (int)t.Type == type)
                             && (category == AllCategories || t.Category == category)
+                            && t.Amount >= amountFrom && t.Amount <= amountTo
                          orderby t.Date descending
                          select t;
 

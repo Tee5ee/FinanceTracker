@@ -50,20 +50,18 @@
             exportovatDoCSVToolStripMenuItem = new ToolStripMenuItem();
             ukončitToolStripMenuItem = new ToolStripMenuItem();
             nástrojeToolStripMenuItem = new ToolStripMenuItem();
-            správaKategoriíToolStripMenuItem = new ToolStripMenuItem();
             resetovatFiltryToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             panel1 = new Panel();
+            label5 = new Label();
             label8 = new Label();
             textBoxCostTo = new TextBox();
             textBoxCostFrom = new TextBox();
             label1 = new Label();
-            labelEventDialog = new Label();
             groupBox1 = new GroupBox();
             cardIncome = new SummaryCard();
             cardExpense = new SummaryCard();
             cardBalance = new SummaryCard();
-            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)logTable).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             menuStrip1.SuspendLayout();
@@ -147,21 +145,25 @@
             // 
             // logTable
             // 
+            logTable.AllowUserToAddRows = false;
+            logTable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             logTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            logTable.EditMode = DataGridViewEditMode.EditProgrammatically;
             logTable.Location = new Point(10, 162);
             logTable.Margin = new Padding(3, 2, 3, 2);
             logTable.Name = "logTable";
             logTable.RowHeadersWidth = 51;
+            logTable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             logTable.Size = new Size(657, 225);
             logTable.TabIndex = 8;
             // 
             // labelTotalReports
             // 
-            labelTotalReports.AutoSize = true;
-            labelTotalReports.Location = new Point(892, 404);
+            labelTotalReports.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            labelTotalReports.Location = new Point(516, 394);
             labelTotalReports.Margin = new Padding(3, 0, 9, 0);
             labelTotalReports.Name = "labelTotalReports";
-            labelTotalReports.Size = new Size(38, 15);
+            labelTotalReports.Size = new Size(420, 25);
             labelTotalReports.TabIndex = 9;
             labelTotalReports.Text = "label5";
             labelTotalReports.TextAlign = ContentAlignment.MiddleRight;
@@ -250,23 +252,16 @@
             // 
             // nástrojeToolStripMenuItem
             // 
-            nástrojeToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { správaKategoriíToolStripMenuItem, resetovatFiltryToolStripMenuItem });
+            nástrojeToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { resetovatFiltryToolStripMenuItem });
             nástrojeToolStripMenuItem.Name = "nástrojeToolStripMenuItem";
             nástrojeToolStripMenuItem.Size = new Size(63, 20);
             nástrojeToolStripMenuItem.Text = "Nástroje";
-            // 
-            // správaKategoriíToolStripMenuItem
-            // 
-            správaKategoriíToolStripMenuItem.Name = "správaKategoriíToolStripMenuItem";
-            správaKategoriíToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.K;
-            správaKategoriíToolStripMenuItem.Size = new Size(199, 22);
-            správaKategoriíToolStripMenuItem.Text = "Správa kategorií";
             // 
             // resetovatFiltryToolStripMenuItem
             // 
             resetovatFiltryToolStripMenuItem.Name = "resetovatFiltryToolStripMenuItem";
             resetovatFiltryToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.R;
-            resetovatFiltryToolStripMenuItem.Size = new Size(199, 22);
+            resetovatFiltryToolStripMenuItem.Size = new Size(193, 22);
             resetovatFiltryToolStripMenuItem.Text = "Resetovat filtry";
             resetovatFiltryToolStripMenuItem.Click += resetovatFiltryToolStripMenuItem_Click;
             // 
@@ -304,6 +299,16 @@
             panel1.Size = new Size(926, 30);
             panel1.TabIndex = 19;
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(774, 7);
+            label5.Name = "label5";
+            label5.Size = new Size(20, 15);
+            label5.TabIndex = 23;
+            label5.Text = "Kč";
+            label5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // label8
             // 
             label8.AutoSize = true;
@@ -339,17 +344,6 @@
             label1.TabIndex = 19;
             label1.Text = "Částka: od";
             label1.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // labelEventDialog
-            // 
-            labelEventDialog.AutoSize = true;
-            labelEventDialog.Font = new Font("Segoe UI", 20F);
-            labelEventDialog.Location = new Point(322, 390);
-            labelEventDialog.Name = "labelEventDialog";
-            labelEventDialog.Size = new Size(90, 37);
-            labelEventDialog.TabIndex = 20;
-            labelEventDialog.Text = "label1";
-            labelEventDialog.Visible = false;
             // 
             // groupBox1
             // 
@@ -390,16 +384,6 @@
             cardBalance.Size = new Size(303, 94);
             cardBalance.TabIndex = 24;
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(774, 7);
-            label5.Name = "label5";
-            label5.Size = new Size(20, 15);
-            label5.TabIndex = 23;
-            label5.Text = "Kč";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -409,7 +393,6 @@
             Controls.Add(cardExpense);
             Controls.Add(cardIncome);
             Controls.Add(groupBox1);
-            Controls.Add(labelEventDialog);
             Controls.Add(panel1);
             Controls.Add(labelTotalReports);
             Controls.Add(logTable);
@@ -456,11 +439,9 @@
         private ToolStripMenuItem exportovatDoCSVToolStripMenuItem;
         private ToolStripMenuItem ukončitToolStripMenuItem;
         private ToolStripMenuItem nástrojeToolStripMenuItem;
-        private ToolStripMenuItem správaKategoriíToolStripMenuItem;
         private ToolStripMenuItem resetovatFiltryToolStripMenuItem;
         private MenuStrip menuStrip1;
         private Panel panel1;
-        private Label labelEventDialog;
         private GroupBox groupBox1;
         private Label label1;
         private Label label8;
