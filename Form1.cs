@@ -102,7 +102,7 @@ namespace FinanceTracker
 
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+
         }
 
         private void ukončitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -264,5 +264,26 @@ namespace FinanceTracker
         {
 
         }
+
+        private void nováTransakceToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            btnAdd_Click(sender, e);
+        }
+
+        private void exportovatDoCSVToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "JSON soubor|*.json";
+                dialog.FileName = "transakce.json";
+                dialog.RestoreDirectory = true;
+
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    Database.SaveTo(dialog.FileName);
+                }
+            }
+        }
+        
     }
 }

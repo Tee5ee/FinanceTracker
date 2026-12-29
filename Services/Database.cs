@@ -55,7 +55,12 @@ namespace FinanceTracker
 
         public static void Save()
         {
-            using (Stream stream = File.Open(FileName, FileMode.Create))
+            SaveTo(FileName);
+        }
+
+        public static void SaveTo(string fileName)
+        {
+            using (Stream stream = File.Open(fileName, FileMode.Create))
             {
                 JsonSerializer.Serialize(stream, Transactions);
             }

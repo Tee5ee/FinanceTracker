@@ -47,16 +47,11 @@
             comboBoxCategory = new ComboBox();
             souborToolStripMenuItem = new ToolStripMenuItem();
             nováTransakceToolStripMenuItem = new ToolStripMenuItem();
-            uložitToolStripMenuItem = new ToolStripMenuItem();
             exportovatDoCSVToolStripMenuItem = new ToolStripMenuItem();
             ukončitToolStripMenuItem = new ToolStripMenuItem();
             nástrojeToolStripMenuItem = new ToolStripMenuItem();
             správaKategoriíToolStripMenuItem = new ToolStripMenuItem();
-            obnovitDataToolStripMenuItem = new ToolStripMenuItem();
             resetovatFiltryToolStripMenuItem = new ToolStripMenuItem();
-            vymazatVšeToolStripMenuItem = new ToolStripMenuItem();
-            nápovědaToolStripMenuItem = new ToolStripMenuItem();
-            oAplikaciToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             panel1 = new Panel();
             label8 = new Label();
@@ -68,6 +63,7 @@
             cardIncome = new SummaryCard();
             cardExpense = new SummaryCard();
             cardBalance = new SummaryCard();
+            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)logTable).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             menuStrip1.SuspendLayout();
@@ -140,10 +136,10 @@
             // 
             // btnFilter
             // 
-            btnFilter.Location = new Point(776, 3);
+            btnFilter.Location = new Point(800, 3);
             btnFilter.Margin = new Padding(3, 2, 3, 2);
             btnFilter.Name = "btnFilter";
-            btnFilter.Size = new Size(144, 22);
+            btnFilter.Size = new Size(120, 22);
             btnFilter.TabIndex = 7;
             btnFilter.Text = "Filtrovat";
             btnFilter.UseVisualStyleBackColor = true;
@@ -223,7 +219,7 @@
             // 
             // souborToolStripMenuItem
             // 
-            souborToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { nováTransakceToolStripMenuItem, uložitToolStripMenuItem, exportovatDoCSVToolStripMenuItem, ukončitToolStripMenuItem });
+            souborToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { nováTransakceToolStripMenuItem, exportovatDoCSVToolStripMenuItem, ukončitToolStripMenuItem });
             souborToolStripMenuItem.Name = "souborToolStripMenuItem";
             souborToolStripMenuItem.Size = new Size(57, 20);
             souborToolStripMenuItem.Text = "Soubor";
@@ -232,34 +228,29 @@
             // 
             nováTransakceToolStripMenuItem.Name = "nováTransakceToolStripMenuItem";
             nováTransakceToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.N;
-            nováTransakceToolStripMenuItem.Size = new Size(211, 22);
+            nováTransakceToolStripMenuItem.Size = new Size(218, 22);
             nováTransakceToolStripMenuItem.Text = "Nová transakce";
-            // 
-            // uložitToolStripMenuItem
-            // 
-            uložitToolStripMenuItem.Name = "uložitToolStripMenuItem";
-            uložitToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
-            uložitToolStripMenuItem.Size = new Size(211, 22);
-            uložitToolStripMenuItem.Text = "Uložit";
+            nováTransakceToolStripMenuItem.Click += nováTransakceToolStripMenuItem_Click_1;
             // 
             // exportovatDoCSVToolStripMenuItem
             // 
             exportovatDoCSVToolStripMenuItem.Name = "exportovatDoCSVToolStripMenuItem";
             exportovatDoCSVToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.E;
-            exportovatDoCSVToolStripMenuItem.Size = new Size(211, 22);
-            exportovatDoCSVToolStripMenuItem.Text = "Exportovat do CSV";
+            exportovatDoCSVToolStripMenuItem.Size = new Size(218, 22);
+            exportovatDoCSVToolStripMenuItem.Text = "Exportovat do JSON";
+            exportovatDoCSVToolStripMenuItem.Click += exportovatDoCSVToolStripMenuItem_Click_1;
             // 
             // ukončitToolStripMenuItem
             // 
             ukončitToolStripMenuItem.Name = "ukončitToolStripMenuItem";
             ukončitToolStripMenuItem.ShortcutKeys = Keys.Alt | Keys.F4;
-            ukončitToolStripMenuItem.Size = new Size(211, 22);
+            ukončitToolStripMenuItem.Size = new Size(218, 22);
             ukončitToolStripMenuItem.Text = "Ukončit";
             ukončitToolStripMenuItem.Click += ukončitToolStripMenuItem_Click;
             // 
             // nástrojeToolStripMenuItem
             // 
-            nástrojeToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { správaKategoriíToolStripMenuItem, obnovitDataToolStripMenuItem, resetovatFiltryToolStripMenuItem, vymazatVšeToolStripMenuItem });
+            nástrojeToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { správaKategoriíToolStripMenuItem, resetovatFiltryToolStripMenuItem });
             nástrojeToolStripMenuItem.Name = "nástrojeToolStripMenuItem";
             nástrojeToolStripMenuItem.Size = new Size(63, 20);
             nástrojeToolStripMenuItem.Text = "Nástroje";
@@ -268,50 +259,22 @@
             // 
             správaKategoriíToolStripMenuItem.Name = "správaKategoriíToolStripMenuItem";
             správaKategoriíToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.K;
-            správaKategoriíToolStripMenuItem.Size = new Size(222, 22);
+            správaKategoriíToolStripMenuItem.Size = new Size(199, 22);
             správaKategoriíToolStripMenuItem.Text = "Správa kategorií";
-            // 
-            // obnovitDataToolStripMenuItem
-            // 
-            obnovitDataToolStripMenuItem.Name = "obnovitDataToolStripMenuItem";
-            obnovitDataToolStripMenuItem.ShortcutKeys = Keys.F5;
-            obnovitDataToolStripMenuItem.Size = new Size(222, 22);
-            obnovitDataToolStripMenuItem.Text = "Obnovit data";
             // 
             // resetovatFiltryToolStripMenuItem
             // 
             resetovatFiltryToolStripMenuItem.Name = "resetovatFiltryToolStripMenuItem";
             resetovatFiltryToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.R;
-            resetovatFiltryToolStripMenuItem.Size = new Size(222, 22);
+            resetovatFiltryToolStripMenuItem.Size = new Size(199, 22);
             resetovatFiltryToolStripMenuItem.Text = "Resetovat filtry";
             resetovatFiltryToolStripMenuItem.Click += resetovatFiltryToolStripMenuItem_Click;
-            // 
-            // vymazatVšeToolStripMenuItem
-            // 
-            vymazatVšeToolStripMenuItem.Name = "vymazatVšeToolStripMenuItem";
-            vymazatVšeToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.Delete;
-            vymazatVšeToolStripMenuItem.Size = new Size(222, 22);
-            vymazatVšeToolStripMenuItem.Text = "Vymazat vše";
-            // 
-            // nápovědaToolStripMenuItem
-            // 
-            nápovědaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { oAplikaciToolStripMenuItem });
-            nápovědaToolStripMenuItem.Name = "nápovědaToolStripMenuItem";
-            nápovědaToolStripMenuItem.Size = new Size(73, 20);
-            nápovědaToolStripMenuItem.Text = "Nápověda";
-            // 
-            // oAplikaciToolStripMenuItem
-            // 
-            oAplikaciToolStripMenuItem.Name = "oAplikaciToolStripMenuItem";
-            oAplikaciToolStripMenuItem.ShortcutKeys = Keys.F1;
-            oAplikaciToolStripMenuItem.Size = new Size(145, 22);
-            oAplikaciToolStripMenuItem.Text = "O aplikaci";
             // 
             // menuStrip1
             // 
             menuStrip1.BackColor = Color.White;
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { souborToolStripMenuItem, nástrojeToolStripMenuItem, nápovědaToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { souborToolStripMenuItem, nástrojeToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(5, 2, 0, 2);
@@ -323,6 +286,7 @@
             // 
             panel1.BackColor = Color.White;
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(label5);
             panel1.Controls.Add(label8);
             panel1.Controls.Add(textBoxCostTo);
             panel1.Controls.Add(textBoxCostFrom);
@@ -426,6 +390,16 @@
             cardBalance.Size = new Size(303, 94);
             cardBalance.TabIndex = 24;
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(774, 7);
+            label5.Name = "label5";
+            label5.Size = new Size(20, 15);
+            label5.TabIndex = 23;
+            label5.Text = "Kč";
+            label5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -479,16 +453,11 @@
         private ComboBox comboBoxCategory;
         private ToolStripMenuItem souborToolStripMenuItem;
         private ToolStripMenuItem nováTransakceToolStripMenuItem;
-        private ToolStripMenuItem uložitToolStripMenuItem;
         private ToolStripMenuItem exportovatDoCSVToolStripMenuItem;
         private ToolStripMenuItem ukončitToolStripMenuItem;
         private ToolStripMenuItem nástrojeToolStripMenuItem;
         private ToolStripMenuItem správaKategoriíToolStripMenuItem;
-        private ToolStripMenuItem obnovitDataToolStripMenuItem;
         private ToolStripMenuItem resetovatFiltryToolStripMenuItem;
-        private ToolStripMenuItem vymazatVšeToolStripMenuItem;
-        private ToolStripMenuItem nápovědaToolStripMenuItem;
-        private ToolStripMenuItem oAplikaciToolStripMenuItem;
         private MenuStrip menuStrip1;
         private Panel panel1;
         private Label labelEventDialog;
@@ -500,5 +469,6 @@
         private SummaryCard cardIncome;
         private SummaryCard cardExpense;
         private SummaryCard cardBalance;
+        private Label label5;
     }
 }
