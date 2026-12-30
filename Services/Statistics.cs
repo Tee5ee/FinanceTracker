@@ -32,13 +32,12 @@ namespace FinanceTracker
         //přičte výdaj do celkové částky i do součtu jeho kategorie
         private void AddExpense(Transaction transaction)
         {
-            TotalExpense += transaction.Amount;
-
-            if (!ExpenseByCategory.ContainsKey(transaction.Category))
+            TotalExpense += transaction.Amount;                          //přičti k celkovým výdajům
+            if (!ExpenseByCategory.ContainsKey(transaction.Category))    //kategorie ve slovníku ještě není
             {
-                ExpenseByCategory.Add(transaction.Category, 0);
+                ExpenseByCategory.Add(transaction.Category, 0);          //založ ji s nulou
             }
-            ExpenseByCategory[transaction.Category] += transaction.Amount;
+            ExpenseByCategory[transaction.Category] += transaction.Amount; //přičti do kategorie
         }
     }
 }

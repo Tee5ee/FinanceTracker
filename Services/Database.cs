@@ -41,23 +41,23 @@ namespace FinanceTracker
         public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo)
         {
             //podmínka platí, když je filtr vypnutý nebo mu záznam odpovídá
-            var result = from t in Transactions
-                         where (month == AllMonths || t.Date.Month == month)
-                            && (type == AllTypes || (int)t.Type == type)
+            var result = from t in Transactions                               //projdi všechny transakce, každou nazvi t
+                         where (month == AllMonths || t.Date.Month == month)  //filtr vypnutý, nebo sedí měsíc
+                            && (type == AllTypes || (int)t.Type == type)      //(int) převede enum na číslo 0 nebo 1
                             && (category == AllCategories || t.Category == category)
-                            && t.Amount >= amountFrom && t.Amount <= amountTo
-                         orderby t.Date descending
-                         select t;
+                            && t.Amount >= amountFrom && t.Amount <= amountTo //částka je v rozsahu
+                         orderby t.Date descending                            //od nejnovější
+                         select t;                                            //vyber celou transakci
 
-            return new BindingList<Transaction>(result.ToList());
+            return new BindingList<Transaction>(result.ToList());             //seznam, který umí zobrazit tabulka
         }
 
         //uloží všechny transakce do zadaného souboru
         public static void SaveTo(string fileName)
         {
-            using (Stream stream = File.Open(fileName, FileMode.Create))
+            using (Stream stream = File.Open(fileName, FileMode.Create))  //vytvoř nebo přepiš, using soubor sám zavře
             {
-                JsonSerializer.Serialize(stream, Transactions);
+                JsonSerializer.Serialize(stream, Transactions);           //objekty -> text JSON
             }
         }
 
@@ -68,8 +68,8 @@ namespace FinanceTracker
 
             using (Stream stream = File.Open(FileName, FileMode.Open))
             {
-                Transactions = JsonSerializer.Deserialize<BindingList<Transaction>>(stream)
-                    ?? new BindingList<Transaction>();
+                Transactions = JsonSerializer.Deserialize<BindingList<Transaction>>(stream) //JSON -> objekty
+                    ?? new BindingList<Transaction>();                        //když vyjde null, použij prázdný seznam
             }
         }
     }

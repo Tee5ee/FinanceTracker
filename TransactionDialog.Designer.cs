@@ -37,7 +37,7 @@
             comboBoxType = new ComboBox();
             comboBoxCategory = new ComboBox();
             textBoxAmount = new TextBox();
-            this.dateTimePicker = new DateTimePicker();
+            dateTimePicker = new DateTimePicker();
             labelNote = new Label();
             textBoxNote = new TextBox();
             btnCancel = new Button();
@@ -117,17 +117,18 @@
             // 
             textBoxAmount.Location = new Point(87, 65);
             textBoxAmount.Margin = new Padding(3, 2, 3, 2);
+            textBoxAmount.MaxLength = 12;
             textBoxAmount.Name = "textBoxAmount";
             textBoxAmount.Size = new Size(133, 23);
             textBoxAmount.TabIndex = 7;
             // 
             // dateTimePicker
             // 
-            this.dateTimePicker.Format = DateTimePickerFormat.Short;
-            this.dateTimePicker.Location = new Point(87, 93);
-            this.dateTimePicker.Name = "dateTimePicker";
-            this.dateTimePicker.Size = new Size(133, 23);
-            this.dateTimePicker.TabIndex = 8;
+            dateTimePicker.Format = DateTimePickerFormat.Short;
+            dateTimePicker.Location = new Point(87, 93);
+            dateTimePicker.Name = "dateTimePicker";
+            dateTimePicker.Size = new Size(133, 23);
+            dateTimePicker.TabIndex = 8;
             // 
             // labelNote
             // 
@@ -164,7 +165,7 @@
             Controls.Add(btnCancel);
             Controls.Add(textBoxNote);
             Controls.Add(labelNote);
-            Controls.Add(this.dateTimePicker);
+            Controls.Add(dateTimePicker);
             Controls.Add(textBoxAmount);
             Controls.Add(comboBoxCategory);
             Controls.Add(comboBoxType);

@@ -161,16 +161,15 @@ namespace FinanceTracker
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            Transaction transaction = new Transaction();
+            Transaction transaction = new Transaction();                  //prázdná transakce
 
-            using (TransactionDialog dialog = new TransactionDialog(transaction))
+            using (TransactionDialog dialog = new TransactionDialog(transaction)) //dialog dostane odkaz na ni
             {
-                if (dialog.ShowDialog(this) == DialogResult.OK)
+                if (dialog.ShowDialog(this) == DialogResult.OK)           //čeká, dokud se okno nezavře
                 {
-                    Database.Add(transaction);
-
+                    Database.Add(transaction);                            //dialog ji mezitím vyplnil
                     SaveData(Database.FileName);
-                    ShowTransactions();
+                    ShowTransactions();                                   //překresli tabulku, karty a graf
                 }
             }
         }
@@ -179,7 +178,7 @@ namespace FinanceTracker
         {
             if (logTable.CurrentRow == null) return;
 
-            Transaction transaction = (Transaction)logTable.CurrentRow.DataBoundItem;
+            Transaction transaction = (Transaction)logTable.CurrentRow.DataBoundItem; //varování o null nevadí: CurrentRow je zkontrolovaný a každý řádek tabulky nese transakci
 
             using (TransactionDialog dialog = new TransactionDialog(transaction))
             {
@@ -197,7 +196,7 @@ namespace FinanceTracker
 
             if (MessageBox.Show("Opravdu chcete transakci smazat?", "Smazání", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
-            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem);
+            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem); //varování o null nevadí ze stejného důvodu jako u úpravy
             SaveData(Database.FileName);
             ShowTransactions();
         }

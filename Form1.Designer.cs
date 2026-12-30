@@ -323,6 +323,7 @@
             // 
             textBoxCostTo.Location = new Point(680, 3);
             textBoxCostTo.Margin = new Padding(3, 2, 3, 2);
+            textBoxCostTo.MaxLength = 12;
             textBoxCostTo.Name = "textBoxCostTo";
             textBoxCostTo.Size = new Size(88, 23);
             textBoxCostTo.TabIndex = 21;
@@ -331,6 +332,7 @@
             // 
             textBoxCostFrom.Location = new Point(558, 3);
             textBoxCostFrom.Margin = new Padding(3, 2, 3, 2);
+            textBoxCostFrom.MaxLength = 12;
             textBoxCostFrom.Name = "textBoxCostFrom";
             textBoxCostFrom.Size = new Size(88, 23);
             textBoxCostFrom.TabIndex = 20;
