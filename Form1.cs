@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace FinanceTracker
 {
     public partial class Form1 : Form
@@ -9,7 +11,40 @@ namespace FinanceTracker
 
             this.BackColor = Color.White;
 
+            LoadData();
+
             ShowTransactions();
+        }
+
+        //načte data, poškozený soubor nejdřív zazálohuje
+        private void LoadData()
+        {
+            try
+            {
+                Database.Load();
+            }
+            catch (JsonException)
+            {
+                // poškozený soubor zazálohujeme, ať o data nepřijdeme
+                File.Copy(Database.FileName, Database.FileName + ".bak", true);
+                MessageBox.Show("Soubor s daty je poškozený, uložil jsem jeho zálohu.", "Chyba!");
+            }
+        }
+
+        private void SaveData(string fileName)
+        {
+            try
+            {
+                Database.SaveTo(fileName);
+            }
+            catch (IOException)
+            {
+                MessageBox.Show("Soubor nejde zapsat.", "Chyba!");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("K souboru nemáte přístup.", "Chyba!");
+            }
         }
 
         private void HideDropDownMargins()
@@ -23,6 +58,7 @@ namespace FinanceTracker
                 }
             }
         }
+        //vykreslí koláčový graf výdajů podle kategorií
         private void ShowChart(Statistics statistics)
         {
             var series = chart1.Series[0];
@@ -41,10 +77,10 @@ namespace FinanceTracker
             if (text == "") return emptyValue;
             return Convert.ToDecimal(text);
         }
+        //obnoví tabulku, souhrny a graf podle filtrů
         private void ShowTransactions()
         {
-            // SelectedIndex je -1, když není nic vybráno, takže vyjde 0 = všechny měsíce
-            int month = comboBoxMonth.SelectedIndex + 1;
+            int month = comboBoxMonth.SelectedIndex + 1; //nevybraný měsíc (-1) dá 0, tedy všechny měsíce
 
             string category = Database.AllCategories;
             if (comboBoxCategory.SelectedIndex >= 0)
@@ -86,94 +122,15 @@ namespace FinanceTracker
 
             ShowChart(statistics);
         }
-        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            Database.Save();
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnFilter_Click(object sender, EventArgs e)
         {
             ShowTransactions();
         }
 
-        private void label5_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void logTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            /* public void editTransaction(*/
-        }
-
-        private void panelRevenue_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void ukončitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
-        }
-
-        private void panelRevenue_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void souborToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void nováTransakceToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void uložitToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void exportovatDoCSVToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void nástrojeToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void správaKategoriíToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void obnovitDataToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void resetovatFiltryToolStripMenuItem_Click(object sender, EventArgs e)
@@ -187,36 +144,6 @@ namespace FinanceTracker
             textBoxCostFrom.Clear();
             textBoxCostTo.Clear();
             ShowTransactions();
-        }
-
-        private void vymazatVšeToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void nápovědaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void oAplikaciToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panelCost_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panelSavings_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
         }
         private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -232,11 +159,6 @@ namespace FinanceTracker
             }
         }
 
-        private void chart1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnAdd_Click(object sender, EventArgs e)
         {
             Transaction transaction = new Transaction();
@@ -247,7 +169,7 @@ namespace FinanceTracker
                 {
                     Database.Add(transaction);
 
-                    Database.Save();
+                    SaveData(Database.FileName);
                     ShowTransactions();
                 }
             }
@@ -263,7 +185,7 @@ namespace FinanceTracker
             {
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
-                    Database.Save();
+                    SaveData(Database.FileName);
                     ShowTransactions();
                 }
             }
@@ -273,24 +195,11 @@ namespace FinanceTracker
         {
             if (logTable.CurrentRow == null) return;
 
+            if (MessageBox.Show("Opravdu chcete transakci smazat?", "Smazání", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+
             Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem);
-            Database.Save();
+            SaveData(Database.FileName);
             ShowTransactions();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label5_Click_1(object sender, EventArgs e)
-        {
-
         }
 
         private void nováTransakceToolStripMenuItem_Click_1(object sender, EventArgs e)
@@ -308,7 +217,7 @@ namespace FinanceTracker
 
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
-                    Database.SaveTo(dialog.FileName);
+                    SaveData(dialog.FileName);
                 }
             }
         }

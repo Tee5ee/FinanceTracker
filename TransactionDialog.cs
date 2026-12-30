@@ -21,27 +21,6 @@ namespace FinanceTracker
 
             FillControls();
         }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-        }
-        private void label4_Click(object sender, EventArgs e)
-        {
-        }
         private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
         {
             comboBoxCategory.Items.Clear();
@@ -60,20 +39,13 @@ namespace FinanceTracker
                 comboBoxCategory.SelectedIndex = 0;
             }
         }
-        private void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void TransactionDialog_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            Database.Save();
-        }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
         }
 
+        //zkontroluje vstupy a teprve potom je zapíše do transakce
         private void btnSave_Click(object sender, EventArgs e)
         {
             decimal amount;
@@ -89,7 +61,7 @@ namespace FinanceTracker
 
             if (comboBoxType.SelectedIndex < 0 || comboBoxCategory.SelectedIndex < 0)
             {
-                MessageBox.Show("Vyber typ a kategorii.", "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Vyberte typ a kategorii.", "Chyba!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -110,14 +82,10 @@ namespace FinanceTracker
             _transaction.Note = textBoxNote.Text;
             DialogResult = DialogResult.OK;
         }
-
-        private void TransactionDialog_Load(object sender, EventArgs e)
-        {
-
-        }
+        //předvyplní pole při úpravě existující transakce
         private void FillControls()
         {
-            if (_transaction.Category == "") return; // nová transakce, pole zůstanou prázdná
+            if (_transaction.Category == "") return; //prázdná kategorie znamená novou transakci
 
             comboBoxType.SelectedIndex = (int)_transaction.Type;
             comboBoxCategory.SelectedItem = _transaction.Category;

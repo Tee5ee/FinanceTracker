@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace FinanceTracker
 {
-    // Evidence transakcí a jejich ukládání do souboru
+    //evidence transakcí: filtrování, validace a ukládání do JSON
     public static class Database
     {
         public const int AllMonths = 0;
@@ -13,12 +13,7 @@ namespace FinanceTracker
 
         public static BindingList<Transaction> Transactions { get; private set; } = new BindingList<Transaction>();
 
-        static Database()
-        {
-            Load();
-        }
-
-        // Při neplatných údajích vyhodí výjimku s hláškou pro uživatele
+        //ověří údaje, při chybě vyhodí výjimku s textem pro uživatele
         public static void Validate(decimal amount, string category)
         {
             if (amount <= 0)
@@ -27,7 +22,7 @@ namespace FinanceTracker
             }
             if (category == "")
             {
-                throw new ArgumentException("Vyber kategorii.");
+                throw new ArgumentException("Vyberte kategorii.");
             }
         }
 
@@ -42,9 +37,10 @@ namespace FinanceTracker
             Transactions.Remove(transaction);
         }
 
-        // Vrátí vybrané transakce seřazené od nejnovější
+        //vrátí transakce vyhovující všem filtrům, od nejnovější
         public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo)
         {
+            //podmínka platí, když je filtr vypnutý nebo mu záznam odpovídá
             var result = from t in Transactions
                          where (month == AllMonths || t.Date.Month == month)
                             && (type == AllTypes || (int)t.Type == type)
@@ -56,11 +52,7 @@ namespace FinanceTracker
             return new BindingList<Transaction>(result.ToList());
         }
 
-        public static void Save()
-        {
-            SaveTo(FileName);
-        }
-
+        //uloží všechny transakce do zadaného souboru
         public static void SaveTo(string fileName)
         {
             using (Stream stream = File.Open(fileName, FileMode.Create))
@@ -69,9 +61,9 @@ namespace FinanceTracker
             }
         }
 
-        private static void Load()
+        public static void Load()
         {
-            // Při prvním spuštění soubor ještě neexistuje
+            //při prvním spuštění soubor ještě neexistuje
             if (!File.Exists(FileName)) return;
 
             using (Stream stream = File.Open(FileName, FileMode.Open))

@@ -407,7 +407,6 @@
             MaximizeBox = false;
             Name = "Form1";
             Text = "Správa osobních finací";
-            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)logTable).EndInit();
             ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
             menuStrip1.ResumeLayout(false);

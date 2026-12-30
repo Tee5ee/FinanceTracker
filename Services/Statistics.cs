@@ -29,6 +29,7 @@ namespace FinanceTracker
             return TotalIncome - TotalExpense;
         }
 
+        //přičte výdaj do celkové částky i do součtu jeho kategorie
         private void AddExpense(Transaction transaction)
         {
             TotalExpense += transaction.Amount;

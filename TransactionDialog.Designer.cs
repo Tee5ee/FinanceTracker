@@ -181,22 +181,17 @@
             Name = "TransactionDialog";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Přidat transakci";
-            FormClosed += TransactionDialog_FormClosed;
-            Load += TransactionDialog_Load;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Label label1;
         private Label label2;
         private Label label3;
         private Label label4;
         private Label labelAmount;
-        private Button btnAddTransaction;
-        private ComboBox comboBoxType;
         private ComboBox comboBoxCategory;
+        private ComboBox comboBoxType;
         private TextBox textBoxAmount;
         private DateTimePicker dateTimePicker;
         private Label labelNote;
