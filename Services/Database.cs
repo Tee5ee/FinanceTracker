@@ -7,6 +7,7 @@ namespace FinanceTracker
     public static class Database
     {
         public const int AllMonths = 0;
+        public const int AllYears = 0;
         public const string AllCategories = "";
         public const int AllTypes = -1;
         public const string FileName = "transactions.json";
@@ -38,15 +39,29 @@ namespace FinanceTracker
 
         public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo) //vrátí transakce vyhovující všem filtrům, od nejnovější
         {
-            var result = from t in Transactions                                          //projdi všechny transakce, každou nazvi t
-                         where (month == AllMonths || t.Date.Month == month)             //filtr vypnutý, nebo sedí měsíc
-                            && (type == AllTypes || (int)t.Type == type)                 //(int) převede enum na číslo 0 nebo 1
+            var result = from t in Transactions                                          
+                         where (month == AllMonths || t.Date.Month == month)             
+                            && (type == AllTypes || (int)t.Type == type)                 
                             && (category == AllCategories || t.Category == category)
-                            && t.Amount >= amountFrom && t.Amount <= amountTo            //částka je v rozsahu
-                         orderby t.Date descending                                       //od nejnovější
-                         select t;                                                       //vyber celou transakci
+                            && t.Amount >= amountFrom && t.Amount <= amountTo            
+                         orderby t.Date descending                                       
+                         select t;                                                       
 
-            return new BindingList<Transaction>(result.ToList()); //seznam, který umí zobrazit tabulka
+            return new BindingList<Transaction>(result.ToList()); 
+        }
+
+        public static BindingList<Transaction> Filter(int year, int month, int type, string category, decimal amountFrom, decimal amountTo) //vrátí transakce vyhovující všem filtrům, od nejnovější
+        {
+            var result = from t in Transactions 
+                         where (year == AllYears || t.Date.Year == year)                //projdi všechny transakce, každou nazvi t
+                            && (month == AllMonths || t.Date.Month == month)            //filtr vypnutý, nebo sedí měsíc
+                            && (type == AllTypes || (int)t.Type == type)                //(int) převede enum na číslo 0 nebo 1
+                            && (category == AllCategories || t.Category == category)
+                            && t.Amount >= amountFrom && t.Amount <= amountTo           //částka je v rozsahu
+                         orderby t.Date descending                                      //od nejnovější
+                         select t;                                                      //vyber celou transakci
+
+            return new BindingList<Transaction>(result.ToList());//seznam, který umí zobrazit tabulka
         }
 
         public static void SaveTo(string fileName) //uloží všechny transakce do zadaného souboru

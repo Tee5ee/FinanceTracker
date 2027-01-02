@@ -20,7 +20,7 @@ namespace FinanceTracker
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)] //ikonu lze nastavit u každé karty zvlášť v designeru
         public Image CardIcon
         {
-            get { return pictureBox3.Image; }
+            get { return pictureBox3.Image!; }
             set { pictureBox3.Image = value; }
         }
     }

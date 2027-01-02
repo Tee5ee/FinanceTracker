@@ -7,13 +7,43 @@ namespace FinanceTracker
         public HomePageForm()
         {
             InitializeComponent();
-            HideDropDownMargins();
 
+            logTable.DataBindingComplete += logTable_DataBindingComplete; //šířky sloupců se nastaví, až tabulka dostane data
+            HideDropDownMargins();
             this.BackColor = Color.White;
 
             LoadData();
 
+            FillYears();
+
             ShowTransactions();
+        }
+
+        private const int YearsInFilter = 5;
+
+        private const int HeaderExtraWidth = 5;
+        private const int HeaderExtraHeight = 5;
+        private const int TypeColumnWeight = 50;
+        private const int AmountColumnWeight = 40;
+        private const int DateColumnWeight = 40;
+        private const int CategoryColumnWeight = 60;
+
+        private void logTable_DataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e) //upraví vzhled tabulky po vytvoření sloupců
+        {
+            logTable.RowHeadersWidth = logTable.RowTemplate.Height + HeaderExtraWidth; //záhlaví
+            logTable.ColumnHeadersHeight = logTable.RowTemplate.Height + HeaderExtraHeight; 
+            logTable.Columns["TypeName"]!.FillWeight = TypeColumnWeight;
+            logTable.Columns["Amount"]!.FillWeight = AmountColumnWeight;
+            logTable.Columns["Date"]!.FillWeight = DateColumnWeight;
+            logTable.Columns["Category"]!.FillWeight = CategoryColumnWeight;
+        }
+
+        private void FillYears() //nabídne letošní rok a několik předchozích
+        {
+            for (int i = 0; i < YearsInFilter; i++)
+            {
+                comboBoxYear.Items.Add(DateTime.Today.Year - i);
+            }
         }
 
         private void LoadData() //načte data, poškozený soubor nejdřív zazálohuje
@@ -47,9 +77,9 @@ namespace FinanceTracker
 
         private void HideDropDownMargins() //skryje pruh pro ikony a zaškrtávátka
         {
-            foreach (ToolStripMenuItem item in menuStrip1.Items) //pro každou možnost v dropdownmenu
+            foreach (ToolStripMenuItem item in menuStrip1.Items) //pro každou položku horní lišty
             {
-                if (item is ToolStripMenuItem menutItem && menutItem.DropDown is ToolStripDropDownMenu dropDown)
+                if (item.DropDown is ToolStripDropDownMenu dropDown)
                 {
                     dropDown.ShowImageMargin = false; //vypne ikonu
                     dropDown.ShowCheckMargin = false; //vypne zaškrtávání
@@ -100,13 +130,21 @@ namespace FinanceTracker
 
             int type = comboBoxType.SelectedIndex;
 
-            var tableRows = Database.Filter(month, type, category, amountFrom, amountTo); //tabulka ukazuje transakce podle všech filtrů
+            int year = Database.AllYears; //nevybraný rok znamená všechny roky
+            if (comboBoxYear.SelectedIndex >= 0)
+            {
+                year = Convert.ToInt32(comboBoxYear.Text);
+            }
+
+            var tableRows = Database.Filter(year, month, type, category, amountFrom, amountTo); //tabulka ukazuje transakce podle všech filtrů
             logTable.DataSource = tableRows; //zdroj dat pro DataGridView
 
-            ShowSummary(Database.Filter(month, type, category, 0, decimal.MaxValue));//souhrny a graf částku od–do neberou v úvahu
+            ShowSummary(Database.Filter(year, month, type, category, 0, decimal.MaxValue)); //souhrny a graf částku od–do neberou v úvahu
 
             labelTotalReports.Text = "Celkem záznamů: " + tableRows.Count + " | Uloženo do: " + Database.FileName;
         }
+
+
 
         private void ShowSummary(System.ComponentModel.BindingList<Transaction> transactions) //zapsání dat do karet + graf
         {
@@ -132,6 +170,7 @@ namespace FinanceTracker
         private void resetovatFiltryToolStripMenuItem_Click(object sender, EventArgs e)
         {
             comboBoxMonth.SelectedIndex = -1;
+            comboBoxYear.SelectedIndex = -1;
             comboBoxType.SelectedIndex = -1;
             comboBoxCategory.Items.Clear();
             comboBoxMonth.Text = "---";
@@ -174,7 +213,7 @@ namespace FinanceTracker
         {
             if (logTable.CurrentRow == null) return;
 
-            Transaction transaction = (Transaction)logTable.CurrentRow.DataBoundItem; //varování o null nevadí: CurrentRow je zkontrolovaný a každý řádek tabulky nese transakci
+            Transaction transaction = (Transaction)logTable.CurrentRow.DataBoundItem!; //null tu nebude: každý řádek tabulky nese transakci
 
             using (TransactionDialog dialog = new TransactionDialog(transaction))
             {
@@ -192,7 +231,7 @@ namespace FinanceTracker
 
             if (MessageBox.Show("Opravdu chcete transakci smazat?", "Smazání", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
-            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem); //varování o null nevadí ze stejného důvodu jako u úpravy transakce
+            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem!); //varování o null nevadí ze stejného důvodu jako u úpravy transakce
             SaveData(Database.FileName);
             ShowTransactions();
         }

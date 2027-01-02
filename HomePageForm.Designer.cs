@@ -53,9 +53,10 @@
             resetovatFiltryToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             panel1 = new Panel();
-            label5 = new Label();
-            label8 = new Label();
+            comboBoxYear = new ComboBox();
+            label6 = new Label();
             textBoxCostTo = new TextBox();
+            label5 = new Label();
             textBoxCostFrom = new TextBox();
             label1 = new Label();
             groupBox1 = new GroupBox();
@@ -115,7 +116,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(277, 6);
+            label3.Location = new Point(391, 6);
             label3.Name = "label3";
             label3.Size = new Size(60, 15);
             label3.TabIndex = 5;
@@ -125,7 +126,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(153, 6);
+            label4.Location = new Point(274, 6);
             label4.Name = "label4";
             label4.Size = new Size(29, 15);
             label4.TabIndex = 6;
@@ -146,13 +147,16 @@
             // logTable
             // 
             logTable.AllowUserToAddRows = false;
+            logTable.AllowUserToResizeRows = false;
             logTable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            logTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            logTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             logTable.EditMode = DataGridViewEditMode.EditProgrammatically;
             logTable.Location = new Point(10, 162);
             logTable.Margin = new Padding(3, 2, 3, 2);
             logTable.Name = "logTable";
             logTable.RowHeadersWidth = 51;
+            logTable.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            logTable.ScrollBars = ScrollBars.Vertical;
             logTable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             logTable.Size = new Size(657, 225);
             logTable.TabIndex = 8;
@@ -189,10 +193,10 @@
             // 
             comboBoxType.FormattingEnabled = true;
             comboBoxType.Items.AddRange(new object[] { "Příjem", "Výdaj" });
-            comboBoxType.Location = new Point(189, 3);
+            comboBoxType.Location = new Point(309, 3);
             comboBoxType.Margin = new Padding(3, 2, 3, 2);
             comboBoxType.Name = "comboBoxType";
-            comboBoxType.Size = new Size(79, 23);
+            comboBoxType.Size = new Size(75, 23);
             comboBoxType.TabIndex = 16;
             comboBoxType.Text = "---";
             comboBoxType.SelectedIndexChanged += comboBoxType_SelectedIndexChanged;
@@ -212,10 +216,10 @@
             // comboBoxCategory
             // 
             comboBoxCategory.FormattingEnabled = true;
-            comboBoxCategory.Location = new Point(350, 3);
+            comboBoxCategory.Location = new Point(457, 3);
             comboBoxCategory.Margin = new Padding(3, 2, 3, 2);
             comboBoxCategory.Name = "comboBoxCategory";
-            comboBoxCategory.Size = new Size(124, 23);
+            comboBoxCategory.Size = new Size(110, 23);
             comboBoxCategory.TabIndex = 18;
             comboBoxCategory.Text = "---";
             // 
@@ -281,9 +285,10 @@
             // 
             panel1.BackColor = Color.White;
             panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(label5);
-            panel1.Controls.Add(label8);
+            panel1.Controls.Add(comboBoxYear);
+            panel1.Controls.Add(label6);
             panel1.Controls.Add(textBoxCostTo);
+            panel1.Controls.Add(label5);
             panel1.Controls.Add(textBoxCostFrom);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(label4);
@@ -299,48 +304,57 @@
             panel1.Size = new Size(926, 30);
             panel1.TabIndex = 19;
             // 
-            // label5
+            // comboBoxYear
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(774, 7);
-            label5.Name = "label5";
-            label5.Size = new Size(20, 15);
-            label5.TabIndex = 23;
-            label5.Text = "Kč";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
+            comboBoxYear.DropDownWidth = 130;
+            comboBoxYear.FormattingEnabled = true;
+            comboBoxYear.Location = new Point(189, 3);
+            comboBoxYear.Margin = new Padding(3, 2, 3, 2);
+            comboBoxYear.Name = "comboBoxYear";
+            comboBoxYear.Size = new Size(79, 23);
+            comboBoxYear.TabIndex = 25;
+            comboBoxYear.Text = "---";
             // 
-            // label8
+            // label6
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(651, 6);
-            label8.Name = "label8";
-            label8.Size = new Size(21, 15);
-            label8.TabIndex = 22;
-            label8.Text = "do";
-            label8.TextAlign = ContentAlignment.MiddleCenter;
+            label6.AutoSize = true;
+            label6.Location = new Point(707, 6);
+            label6.Name = "label6";
+            label6.Size = new Size(21, 15);
+            label6.TabIndex = 24;
+            label6.Text = "do";
             // 
             // textBoxCostTo
             // 
-            textBoxCostTo.Location = new Point(680, 3);
+            textBoxCostTo.Location = new Point(734, 3);
             textBoxCostTo.Margin = new Padding(3, 2, 3, 2);
             textBoxCostTo.MaxLength = 12;
             textBoxCostTo.Name = "textBoxCostTo";
-            textBoxCostTo.Size = new Size(88, 23);
+            textBoxCostTo.Size = new Size(60, 23);
             textBoxCostTo.TabIndex = 21;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(153, 6);
+            label5.Name = "label5";
+            label5.Size = new Size(30, 15);
+            label5.TabIndex = 22;
+            label5.Text = "Rok:";
             // 
             // textBoxCostFrom
             // 
-            textBoxCostFrom.Location = new Point(558, 3);
+            textBoxCostFrom.Location = new Point(641, 3);
             textBoxCostFrom.Margin = new Padding(3, 2, 3, 2);
             textBoxCostFrom.MaxLength = 12;
             textBoxCostFrom.Name = "textBoxCostFrom";
-            textBoxCostFrom.Size = new Size(88, 23);
+            textBoxCostFrom.Size = new Size(60, 23);
             textBoxCostFrom.TabIndex = 20;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(486, 6);
+            label1.Location = new Point(573, 6);
             label1.Name = "label1";
             label1.Size = new Size(62, 15);
             label1.TabIndex = 19;
@@ -386,7 +400,7 @@
             cardBalance.Size = new Size(303, 94);
             cardBalance.TabIndex = 24;
             // 
-            // Form1
+            // HomePageForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -407,7 +421,7 @@
             MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
             MaximizeBox = false;
-            Name = "Form1";
+            Name = "HomePageForm";
             Text = "Správa osobních finací";
             ((System.ComponentModel.ISupportInitialize)logTable).EndInit();
             ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
@@ -445,12 +459,13 @@
         private Panel panel1;
         private GroupBox groupBox1;
         private Label label1;
-        private Label label8;
         private TextBox textBoxCostTo;
         private TextBox textBoxCostFrom;
         private SummaryCard cardIncome;
         private SummaryCard cardExpense;
         private SummaryCard cardBalance;
+        private ComboBox comboBoxYear;
+        private Label label6;
         private Label label5;
     }
 }
