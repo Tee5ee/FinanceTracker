@@ -1,0 +1,107 @@
+[
+  {
+    "Type": 0,
+    "Amount": 18500,
+    "Date": "2026-10-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za září"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-10-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1240,
+    "Date": "2026-10-15T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Lidl"
+  },
+  {
+    "Type": 1,
+    "Amount": 450,
+    "Date": "2026-10-20T00:00:00",
+    "Category": "Doprava",
+    "Note": "lítačka a vlak"
+  },
+  {
+    "Type": 0,
+    "Amount": 3000,
+    "Date": "2026-10-25T00:00:00",
+    "Category": "Kapesné",
+    "Note": "od rodičů"
+  },
+  {
+    "Type": 0,
+    "Amount": 17200,
+    "Date": "2026-11-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za říjen"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-11-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 299,
+    "Date": "2026-11-14T00:00:00",
+    "Category": "Předplatná",
+    "Note": "Spotify a Netflix"
+  },
+  {
+    "Type": 1,
+    "Amount": 890,
+    "Date": "2026-11-18T00:00:00",
+    "Category": "Jídlo venku",
+    "Note": "večeře s přáteli"
+  },
+  {
+    "Type": 1,
+    "Amount": 2100,
+    "Date": "2026-11-27T00:00:00",
+    "Category": "Elektronika",
+    "Note": "sluchátka"
+  },
+  {
+    "Type": 0,
+    "Amount": 19800,
+    "Date": "2026-12-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za listopad"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-12-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1650,
+    "Date": "2026-12-19T00:00:00",
+    "Category": "Oblečení",
+    "Note": "zimní boty"
+  },
+  {
+    "Type": 1,
+    "Amount": 720,
+    "Date": "2026-12-22T00:00:00",
+    "Category": "Zábava",
+    "Note": "kino a bowling"
+  },
+  {
+    "Type": 0,
+    "Amount": 2000,
+    "Date": "2026-12-24T00:00:00",
+    "Category": "Dary",
+    "Note": "vánoční dárek"
+  }
+]
