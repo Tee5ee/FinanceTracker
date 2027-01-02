@@ -1,6 +1,6 @@
 ﻿namespace FinanceTracker
 {
-    partial class Form1
+    partial class HomePageForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -31,7 +31,7 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePageForm));
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
@@ -240,7 +240,7 @@
             exportovatDoCSVToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.E;
             exportovatDoCSVToolStripMenuItem.Size = new Size(218, 22);
             exportovatDoCSVToolStripMenuItem.Text = "Exportovat do JSON";
-            exportovatDoCSVToolStripMenuItem.Click += exportovatDoCSVToolStripMenuItem_Click_1;
+            exportovatDoCSVToolStripMenuItem.Click += exportovatDoJSONToolStripMenuItem_Click_1;
             // 
             // ukončitToolStripMenuItem
             // 
@@ -248,7 +248,7 @@
             ukončitToolStripMenuItem.ShortcutKeys = Keys.Alt | Keys.F4;
             ukončitToolStripMenuItem.Size = new Size(218, 22);
             ukončitToolStripMenuItem.Text = "Ukončit";
-            ukončitToolStripMenuItem.Click += ukončitToolStripMenuItem_Click;
+            ukončitToolStripMenuItem.Click += ukoncitToolStripMenuItem_Click;
             // 
             // nástrojeToolStripMenuItem
             // 

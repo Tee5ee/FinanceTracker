@@ -2,7 +2,7 @@
 
 namespace FinanceTracker
 {
-    // Karta s jedním souhrnným údajem
+    //karta s jedním souhrnným údajem
     public partial class SummaryCard : UserControl
     {
         public SummaryCard()
@@ -17,8 +17,7 @@ namespace FinanceTracker
             labelValue.ForeColor = color;
         }
 
-        // ikonu lze nastavit u každé karty zvlášť v designeru
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)] //ikonu lze nastavit u každé karty zvlášť v designeru
         public Image CardIcon
         {
             get { return pictureBox3.Image; }

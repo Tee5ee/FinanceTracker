@@ -1,6 +1,6 @@
 ﻿namespace FinanceTracker
 {
-    // Pevný seznam kategorií společný pro všechny formuláře
+    //statický seznam kategorií společný pro všechny formuláře
     public static class Categories
     {
         public static readonly string[] Income =

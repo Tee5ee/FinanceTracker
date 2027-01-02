@@ -11,10 +11,9 @@ namespace FinanceTracker
         public const int AllTypes = -1;
         public const string FileName = "transactions.json";
 
-        public static BindingList<Transaction> Transactions { get; private set; } = new BindingList<Transaction>();
+        public static BindingList<Transaction> Transactions { get; private set; } = new BindingList<Transaction>(); //private set: seznam jde číst zvenku, ale vyměnit za jiný ho může jen Database                                                                                                     //BindingList abychom věděli, že se změnil a díky tomu se automaticky vykreslí nový DataGridView
 
-        //ověří údaje, při chybě vyhodí výjimku s textem pro uživatele
-        public static void Validate(decimal amount, string category)
+        public static void Validate(decimal amount, string category) //ověří údaje, při chybě vyhodí výjimku s textem pro uživatele
         {
             if (amount <= 0)
             {
@@ -37,23 +36,20 @@ namespace FinanceTracker
             Transactions.Remove(transaction);
         }
 
-        //vrátí transakce vyhovující všem filtrům, od nejnovější
-        public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo)
+        public static BindingList<Transaction> Filter(int month, int type, string category, decimal amountFrom, decimal amountTo) //vrátí transakce vyhovující všem filtrům, od nejnovější
         {
-            //podmínka platí, když je filtr vypnutý nebo mu záznam odpovídá
-            var result = from t in Transactions                               //projdi všechny transakce, každou nazvi t
-                         where (month == AllMonths || t.Date.Month == month)  //filtr vypnutý, nebo sedí měsíc
-                            && (type == AllTypes || (int)t.Type == type)      //(int) převede enum na číslo 0 nebo 1
+            var result = from t in Transactions                                          //projdi všechny transakce, každou nazvi t
+                         where (month == AllMonths || t.Date.Month == month)             //filtr vypnutý, nebo sedí měsíc
+                            && (type == AllTypes || (int)t.Type == type)                 //(int) převede enum na číslo 0 nebo 1
                             && (category == AllCategories || t.Category == category)
-                            && t.Amount >= amountFrom && t.Amount <= amountTo //částka je v rozsahu
-                         orderby t.Date descending                            //od nejnovější
-                         select t;                                            //vyber celou transakci
+                            && t.Amount >= amountFrom && t.Amount <= amountTo            //částka je v rozsahu
+                         orderby t.Date descending                                       //od nejnovější
+                         select t;                                                       //vyber celou transakci
 
-            return new BindingList<Transaction>(result.ToList());             //seznam, který umí zobrazit tabulka
+            return new BindingList<Transaction>(result.ToList()); //seznam, který umí zobrazit tabulka
         }
 
-        //uloží všechny transakce do zadaného souboru
-        public static void SaveTo(string fileName)
+        public static void SaveTo(string fileName) //uloží všechny transakce do zadaného souboru
         {
             using (Stream stream = File.Open(fileName, FileMode.Create))  //vytvoř nebo přepiš, using soubor sám zavře
             {
@@ -68,8 +64,7 @@ namespace FinanceTracker
 
             using (Stream stream = File.Open(FileName, FileMode.Open))
             {
-                Transactions = JsonSerializer.Deserialize<BindingList<Transaction>>(stream) //JSON -> objekty
-                    ?? new BindingList<Transaction>();                        //když vyjde null, použij prázdný seznam
+                Transactions = JsonSerializer.Deserialize<BindingList<Transaction>>(stream) ?? new BindingList<Transaction>(); //JSON -> objekty
             }
         }
     }

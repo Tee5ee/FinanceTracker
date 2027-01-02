@@ -2,9 +2,9 @@ using System.Text.Json;
 
 namespace FinanceTracker
 {
-    public partial class Form1 : Form
+    public partial class HomePageForm : Form
     {
-        public Form1()
+        public HomePageForm()
         {
             InitializeComponent();
             HideDropDownMargins();
@@ -16,26 +16,24 @@ namespace FinanceTracker
             ShowTransactions();
         }
 
-        //načte data, poškozený soubor nejdřív zazálohuje
-        private void LoadData()
+        private void LoadData() //načte data, poškozený soubor nejdřív zazálohuje
         {
             try
             {
                 Database.Load();
             }
             catch (JsonException)
-            {
-                // poškozený soubor zazálohujeme, ať o data nepřijdeme
-                File.Copy(Database.FileName, Database.FileName + ".bak", true);
-                MessageBox.Show("Soubor s daty je poškozený, uložil jsem jeho zálohu.", "Chyba!");
+            { 
+                File.Copy(Database.FileName, Database.FileName + ".bak", true); // poškozený soubor zazálohujeme, ať o data nepřijdeme, true: povolení soubor přepsat
+                MessageBox.Show("Soubor s daty je poškozený, byla vytvořena jeho záloha.", "Chyba!");
             }
         }
 
         private void SaveData(string fileName)
         {
-            try
+            try //uloží data a případnou chybu zápisu ukáže uživateli
             {
-                Database.SaveTo(fileName);
+                Database.SaveTo(fileName); 
             }
             catch (IOException)
             {
@@ -47,40 +45,39 @@ namespace FinanceTracker
             }
         }
 
-        private void HideDropDownMargins()
+        private void HideDropDownMargins() //skryje pruh pro ikony a zaškrtávátka
         {
-            foreach (ToolStripMenuItem item in menuStrip1.Items)
+            foreach (ToolStripMenuItem item in menuStrip1.Items) //pro každou možnost v dropdownmenu
             {
                 if (item is ToolStripMenuItem menutItem && menutItem.DropDown is ToolStripDropDownMenu dropDown)
                 {
-                    dropDown.ShowImageMargin = false;
-                    dropDown.ShowCheckMargin = false;
+                    dropDown.ShowImageMargin = false; //vypne ikonu
+                    dropDown.ShowCheckMargin = false; //vypne zaškrtávání
                 }
             }
         }
-        //vykreslí koláčový graf výdajů podle kategorií
-        private void ShowChart(Statistics statistics)
+
+        private void ShowChart(Statistics statistics) //vykreslí koláčový graf výdajů podle kategorií
         {
             var series = chart1.Series[0];
             series.Points.Clear();
-            series.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
+            series.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie; //typ grafu: koláčový
 
             foreach (var expense in statistics.ExpenseByCategory)
             {
-                series.Points.AddXY(expense.Key, expense.Value);
+                series.Points.AddXY(expense.Key, expense.Value); //název kategorie a součet ze slovníku
             }
         }
 
-        // prázdné pole znamená, že se tato hranice nepoužije
-        private decimal ReadAmount(string text, decimal emptyValue)
+        private decimal ReadAmount(string text, decimal emptyValue) //převede text z částek filtru na číslo
         {
             if (text == "") return emptyValue;
             return Convert.ToDecimal(text);
         }
-        //obnoví tabulku, souhrny a graf podle filtrů
-        private void ShowTransactions()
+        
+        private void ShowTransactions() //obnoví tabulku, souhrny a graf podle filtrů
         {
-            int month = comboBoxMonth.SelectedIndex + 1; //nevybraný měsíc (-1) dá 0, tedy všechny měsíce
+            int month = comboBoxMonth.SelectedIndex + 1;
 
             string category = Database.AllCategories;
             if (comboBoxCategory.SelectedIndex >= 0)
@@ -101,18 +98,17 @@ namespace FinanceTracker
                 return;
             }
 
-            // SelectedIndex -1 u typu znamená všechny typy
             int type = comboBoxType.SelectedIndex;
 
-            var tableRows = Database.Filter(month, type, category, amountFrom, amountTo);
-            logTable.DataSource = tableRows;
+            var tableRows = Database.Filter(month, type, category, amountFrom, amountTo); //tabulka ukazuje transakce podle všech filtrů
+            logTable.DataSource = tableRows; //zdroj dat pro DataGridView
 
-            // souhrny a graf částku od–do neberou v úvahu
-            ShowSummary(Database.Filter(month, type, category, 0, decimal.MaxValue));
+            ShowSummary(Database.Filter(month, type, category, 0, decimal.MaxValue));//souhrny a graf částku od–do neberou v úvahu
 
             labelTotalReports.Text = "Celkem záznamů: " + tableRows.Count + " | Uloženo do: " + Database.FileName;
         }
-        private void ShowSummary(System.ComponentModel.BindingList<Transaction> transactions)
+
+        private void ShowSummary(System.ComponentModel.BindingList<Transaction> transactions) //zapsání dat do karet + graf
         {
             Statistics statistics = new Statistics(transactions);
 
@@ -128,7 +124,7 @@ namespace FinanceTracker
             ShowTransactions();
         }
 
-        private void ukončitToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ukoncitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
@@ -145,7 +141,7 @@ namespace FinanceTracker
             textBoxCostTo.Clear();
             ShowTransactions();
         }
-        private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e) //logika kategorií podle typu transakce
         {
             comboBoxCategory.Items.Clear();
 
@@ -161,15 +157,15 @@ namespace FinanceTracker
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            Transaction transaction = new Transaction();                  //prázdná transakce
+            Transaction transaction = new Transaction();
 
-            using (TransactionDialog dialog = new TransactionDialog(transaction)) //dialog dostane odkaz na ni
+            using (TransactionDialog dialog = new TransactionDialog(transaction)) //dialog dostane odkaz na transakci
             {
                 if (dialog.ShowDialog(this) == DialogResult.OK)           //čeká, dokud se okno nezavře
                 {
-                    Database.Add(transaction);                            //dialog ji mezitím vyplnil
+                    Database.Add(transaction);
                     SaveData(Database.FileName);
-                    ShowTransactions();                                   //překresli tabulku, karty a graf
+                    ShowTransactions();
                 }
             }
         }
@@ -196,7 +192,7 @@ namespace FinanceTracker
 
             if (MessageBox.Show("Opravdu chcete transakci smazat?", "Smazání", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
-            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem); //varování o null nevadí ze stejného důvodu jako u úpravy
+            Database.Remove((Transaction)logTable.CurrentRow.DataBoundItem); //varování o null nevadí ze stejného důvodu jako u úpravy transakce
             SaveData(Database.FileName);
             ShowTransactions();
         }
@@ -206,9 +202,9 @@ namespace FinanceTracker
             btnAdd_Click(sender, e);
         }
 
-        private void exportovatDoCSVToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void exportovatDoJSONToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            using (SaveFileDialog dialog = new SaveFileDialog())
+            using (SaveFileDialog dialog = new SaveFileDialog()) //systémové okno "uložit jako"
             {
                 dialog.Filter = "JSON soubor|*.json";
                 dialog.FileName = "transakce.json";
@@ -220,6 +216,5 @@ namespace FinanceTracker
                 }
             }
         }
-        
     }
 }

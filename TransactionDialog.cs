@@ -10,7 +10,7 @@ namespace FinanceTracker
 {
     public partial class TransactionDialog : Form
     {
-        private Transaction _transaction;
+        private Transaction _transaction; //transakce, kterou dialog upravuje, potřebuje ji FillControls i btnSave_Click
         public TransactionDialog(Transaction transaction)
         {
             InitializeComponent();
@@ -21,7 +21,8 @@ namespace FinanceTracker
 
             FillControls();
         }
-        private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e)
+
+        private void comboBoxType_SelectedIndexChanged(object sender, EventArgs e) //nabídne kategorie podle typu a předvybere první
         {
             comboBoxCategory.Items.Clear();
 
@@ -44,9 +45,8 @@ namespace FinanceTracker
         {
             DialogResult = DialogResult.Cancel;
         }
-
-        //zkontroluje vstupy a teprve potom je zapíše do transakce
-        private void btnSave_Click(object sender, EventArgs e)
+        
+        private void btnSave_Click(object sender, EventArgs e) //zkontroluje vstupy a teprve potom je zapíše do transakce
         {
             decimal amount;
             try
@@ -82,8 +82,8 @@ namespace FinanceTracker
             _transaction.Note = textBoxNote.Text;
             DialogResult = DialogResult.OK;
         }
-        //předvyplní pole při úpravě existující transakce
-        private void FillControls()
+
+        private void FillControls() //předvyplní pole při úpravě existující transakce
         {
             if (_transaction.Category == "") return; //prázdná kategorie znamená novou transakci
 

@@ -2,21 +2,21 @@
 
 namespace FinanceTracker
 {
-    public enum TransactionType { Income, Expense }
+    public enum TransactionType { Income, Expense } //výčtový typ: transakce je buď příjem (0), nebo výdaj (1)
 
-    // Jeden příjem nebo výdaj
+    //jeden příjem nebo výdaj
     public class Transaction
     {
-        [Browsable(false)] // v tabulce se místo něj ukazuje TypeName
+        [Browsable(false)] //v tabulce se místo něj ukazuje TypeName
         public TransactionType Type { get; set; }
 
-        [DisplayName("Typ")]
+        [DisplayName("Typ")] //nadpis sloupce, který se zobrazí v tabulce
         public string TypeName
         {
             get
             {
                 if (Type == TransactionType.Income) return "Příjem";
-                return "Výdaj";
+                else return "Výdaj";
             }
         }
 
