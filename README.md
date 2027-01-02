@@ -12,7 +12,7 @@ Desktopová aplikace pro evidenci osobních příjmů a výdajů. Semestrální 
 
 ## Spuštění
 
-Potřeba je Windows a .NET 10 SDK nebo Visual Studio. Otevřete `FinanceTracker.slnx` a stiskněte F5.
+Potřeba je Windows a .NET 10 SDK nebo Visual Studio.
 
 Ukázková data: soubor `transactions.json` z kořene repozitáře zkopírujte do `bin/Debug/net10.0-windows` a aplikaci spusťte.
 
