@@ -1,6 +1,265 @@
 [
   {
     "Type": 0,
+    "Amount": 16800,
+    "Date": "2026-01-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za prosinec"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-01-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1350,
+    "Date": "2026-01-16T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Lidl"
+  },
+  {
+    "Type": 1,
+    "Amount": 299,
+    "Date": "2026-01-22T00:00:00",
+    "Category": "Předplatná",
+    "Note": "Spotify a Netflix"
+  },
+  {
+    "Type": 0,
+    "Amount": 17500,
+    "Date": "2026-02-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za leden"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-02-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 450,
+    "Date": "2026-02-15T00:00:00",
+    "Category": "Doprava",
+    "Note": "lítačka a vlak"
+  },
+  {
+    "Type": 1,
+    "Amount": 680,
+    "Date": "2026-02-24T00:00:00",
+    "Category": "Jídlo venku",
+    "Note": "oběd a burger s přáteli"
+  },
+  {
+    "Type": 0,
+    "Amount": 18200,
+    "Date": "2026-03-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za únor"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-03-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1490,
+    "Date": "2026-03-18T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Kaufland"
+  },
+  {
+    "Type": 0,
+    "Amount": 3000,
+    "Date": "2026-03-25T00:00:00",
+    "Category": "Kapesné",
+    "Note": "od rodičů"
+  },
+  {
+    "Type": 0,
+    "Amount": 17900,
+    "Date": "2026-04-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za březen"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-04-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1890,
+    "Date": "2026-04-17T00:00:00",
+    "Category": "Oblečení",
+    "Note": "jarní mikina a trička"
+  },
+  {
+    "Type": 1,
+    "Amount": 540,
+    "Date": "2026-04-26T00:00:00",
+    "Category": "Zábava",
+    "Note": "kino s kamarády"
+  },
+  {
+    "Type": 0,
+    "Amount": 18600,
+    "Date": "2026-05-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za duben"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-05-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1180,
+    "Date": "2026-05-19T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Albert"
+  },
+  {
+    "Type": 1,
+    "Amount": 299,
+    "Date": "2026-05-23T00:00:00",
+    "Category": "Předplatná",
+    "Note": "Spotify a Netflix"
+  },
+  {
+    "Type": 0,
+    "Amount": 19100,
+    "Date": "2026-06-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za květen"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-06-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 450,
+    "Date": "2026-06-14T00:00:00",
+    "Category": "Doprava",
+    "Note": "lítačka a vlak"
+  },
+  {
+    "Type": 1,
+    "Amount": 1650,
+    "Date": "2026-06-20T00:00:00",
+    "Category": "Elektronika",
+    "Note": "herní myš"
+  },
+  {
+    "Type": 0,
+    "Amount": 2500,
+    "Date": "2026-06-27T00:00:00",
+    "Category": "Dary",
+    "Note": "k narozeninám"
+  },
+  {
+    "Type": 0,
+    "Amount": 21400,
+    "Date": "2026-07-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za červen"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-07-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1290,
+    "Date": "2026-07-18T00:00:00",
+    "Category": "Zábava",
+    "Note": "letní festival"
+  },
+  {
+    "Type": 1,
+    "Amount": 760,
+    "Date": "2026-07-25T00:00:00",
+    "Category": "Jídlo venku",
+    "Note": "pizza a drinky"
+  },
+  {
+    "Type": 0,
+    "Amount": 22300,
+    "Date": "2026-08-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za červenec"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-08-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1420,
+    "Date": "2026-08-19T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Billa"
+  },
+  {
+    "Type": 1,
+    "Amount": 299,
+    "Date": "2026-08-22T00:00:00",
+    "Category": "Předplatná",
+    "Note": "Spotify a Netflix"
+  },
+  {
+    "Type": 0,
+    "Amount": 19500,
+    "Date": "2026-09-10T00:00:00",
+    "Category": "Brigáda",
+    "Note": "výplata za srpen"
+  },
+  {
+    "Type": 1,
+    "Amount": 6500,
+    "Date": "2026-09-12T00:00:00",
+    "Category": "Bydlení",
+    "Note": "kolej"
+  },
+  {
+    "Type": 1,
+    "Amount": 1310,
+    "Date": "2026-09-16T00:00:00",
+    "Category": "Potraviny",
+    "Note": "nákup Lidl"
+  },
+  {
+    "Type": 1,
+    "Amount": 450,
+    "Date": "2026-09-21T00:00:00",
+    "Category": "Doprava",
+    "Note": "lítačka a vlak"
+  },
+  {
+    "Type": 0,
     "Amount": 18500,
     "Date": "2026-10-10T00:00:00",
     "Category": "Brigáda",
@@ -19,13 +278,6 @@
     "Date": "2026-10-15T00:00:00",
     "Category": "Potraviny",
     "Note": "nákup Lidl"
-  },
-  {
-    "Type": 1,
-    "Amount": 450,
-    "Date": "2026-10-20T00:00:00",
-    "Category": "Doprava",
-    "Note": "lítačka a vlak"
   },
   {
     "Type": 0,
@@ -47,13 +299,6 @@
     "Date": "2026-11-12T00:00:00",
     "Category": "Bydlení",
     "Note": "kolej"
-  },
-  {
-    "Type": 1,
-    "Amount": 299,
-    "Date": "2026-11-14T00:00:00",
-    "Category": "Předplatná",
-    "Note": "Spotify a Netflix"
   },
   {
     "Type": 1,
